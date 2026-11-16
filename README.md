@@ -58,6 +58,8 @@ literally in JSX (`text-[18px]`) and are unaffected.
 
 ## Deploy
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds and
-publishes `out/` to GitHub Pages. The custom domain comes from `CNAME` at the
-repo root, copied into `out/` by the workflow. CI does not run lint or tests.
+The site is hosted on Cloudflare Pages (project `marianar97-github-io`), which
+builds every push to `main` with `npm run build` and serves `out/`
+(`NODE_VERSION=20`). The custom domains `marianaramirezduque.com` and
+`www.marianaramirezduque.com` are configured in the Cloudflare dashboard.
+CI does not run lint or tests.
