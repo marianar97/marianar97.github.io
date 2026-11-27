@@ -5,7 +5,7 @@ export interface Book {
  cover?: { src: string; width: number; height: number; source: string; isbn: string };
 }
 export interface DocumentEntry {
- id: string; type: "book" | "note"; title: string; subtitle: string; html: string;
+ id: string; type: "book" | "note"; title: string; subtitle: string; markdown: string;
  properties: DocumentProperty[];
 }
 export type PropertyScalar = string | number | boolean;
