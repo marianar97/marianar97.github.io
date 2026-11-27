@@ -60,6 +60,9 @@ export default async function Home() {
                   {children}
                 </a>
               ),
+              strong: ({ children }) => (
+                <span className="bio-label">{children}</span>
+              ),
             }}
           >
             {bio}
