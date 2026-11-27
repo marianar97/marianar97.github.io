@@ -1,0 +1,10 @@
+.layout {
+  container-type: inline-size;
+}
+
+.readingColumn {
+  --note-width: 600px;
+  max-width: var(--note-width);
+  /* Center in the full layout while respecting the space reserved for navigation. */
+  margin-inline-start: max(0px, calc(100% - 50cqw - var(--note-width) / 2));
+}

@@ -9,6 +9,7 @@ import BookPreview from './book-preview';
 import DocumentProperties from './document-properties';
 import MarkdownContent from './markdown-content';
 import bookEffects from './book.module.css';
+import notes from './notes.module.css';
 
 // Edit this one Tailwind class to change the width of all book annotations.
 // Examples: 'max-w-[680px]', 'max-w-[960px]', or 'max-w-none'.
@@ -37,7 +38,7 @@ export default function ThinkingSpace({ entries, links }: { entries: DocumentEnt
     if (selected) article.current?.focus({ preventScroll: true });
   }, [selected]);
 
-  return <div className="thinking-space grid grid-cols-[220px_minmax(0,1fr)] items-start gap-[48px] text-(--fg) max-[1100px]:grid-cols-[185px_minmax(0,1fr)] max-[1100px]:gap-[30px] max-[850px]:grid-cols-[155px_minmax(0,1fr)] max-[850px]:gap-[24px] max-[600px]:block [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-[5px] [&_a:focus-visible]:outline-(--fg) [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-offset-[5px] [&_input:focus-visible]:outline-(--fg)">
+  return <div className={`${notes.layout} thinking-space grid grid-cols-[220px_minmax(0,1fr)] items-start gap-[48px] text-(--fg) max-[1100px]:grid-cols-[185px_minmax(0,1fr)] max-[1100px]:gap-[30px] max-[850px]:grid-cols-[155px_minmax(0,1fr)] max-[850px]:gap-[24px] max-[600px]:block [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-[5px] [&_a:focus-visible]:outline-(--fg) [&_input:focus-visible]:outline-2 [&_input:focus-visible]:outline-offset-[5px] [&_input:focus-visible]:outline-(--fg)`}>
     <aside aria-label="Site navigation" className="sticky top-[40px] max-[600px]:static">
       <header className="mb-[52px] max-[600px]:mb-0">
         <Link href="/" className="text-[18px] leading-[1.2] tracking-[-.02em] max-[850px]:text-[17px] max-[600px]:text-[20px]">{site.name}</Link>
@@ -92,7 +93,7 @@ export default function ThinkingSpace({ entries, links }: { entries: DocumentEnt
           {!catalog.length && <p className="text-[15px] leading-[1.7] text-(--fg-2)">No matching notes.</p>}
           {id && <p role="status" className="mt-[20px] text-[15px] leading-[1.7] text-(--fg-2)">This note could not be found. Choose one from the list.</p>}
         </div>}
-        {selected && <div className="min-w-0 max-w-[600px] pb-[60px] max-[600px]:pb-[40px]">
+        {selected && <div className={`${notes.readingColumn} min-w-0 pb-[60px] max-[600px]:pb-[40px]`}>
           <a className="block pb-[24px] text-[13px] text-(--fg-2)" href={catalogType === 'book' ? '#books' : '#notes'}>← All {catalogType === 'book' ? 'books' : 'notes'}</a>
           <article ref={article} className="w-full focus:outline-none" tabIndex={-1} aria-label="Selected document">
             <DocumentProperties properties={selected.properties} />
