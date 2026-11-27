@@ -43,7 +43,7 @@ export default function ThinkingSpace({ entries, links }: { entries: DocumentEnt
         <Link href="/" className="text-[18px] leading-[1.2] tracking-[-.02em] max-[850px]:text-[17px] max-[600px]:text-[20px]">{site.name}</Link>
       </header>
       <nav className="flex flex-col items-start gap-[19px] pt-[5px] max-[600px]:flex-row max-[600px]:gap-6 max-[600px]:pt-[24px] max-[600px]:pb-[29px]" aria-label="Thinking space">
-        {(['shelf', 'notes', 'links'] as const).map(key => <a key={key} href={`#${key}`} aria-current={section === key ? 'page' : undefined} onClick={() => setQuery('')}
+        {(['notes', 'shelf', 'links'] as const).map(key => <a key={key} href={`#${key}`} aria-current={section === key ? 'page' : undefined} onClick={() => setQuery('')}
           className="text-[16px] leading-normal text-(--fg-2) transition-colors duration-150 hover:text-(--fg) aria-[current=page]:text-(--fg) max-[600px]:text-[15px]">
           {{ shelf: 'Bookshelf', notes: 'Notes', links: 'Links' }[key]}
         </a>)}
@@ -82,19 +82,20 @@ export default function ThinkingSpace({ entries, links }: { entries: DocumentEnt
       </section>}
 
       {/* notes section */}
-      {showReader && !book && <section className="grid min-h-[65vh] min-w-0 grid-cols-[220px_minmax(0,1fr)] max-[1100px]:grid-cols-[175px_minmax(0,1fr)] max-[850px]:grid-cols-[155px_minmax(0,1fr)] max-[600px]:block max-[600px]:min-h-0" aria-label="Notes reader">
-        <aside className={`border-r border-[#eee] pr-[26px] pb-[20px] max-[850px]:pr-4 max-[600px]:border-0 max-[600px]:p-0 ${selected ? 'max-[600px]:hidden' : ''}`}>
+      {showReader && !book && <section className="min-h-[65vh] min-w-0 max-[600px]:min-h-0" aria-label="Notes reader">
+        {!selected && <div className="pb-[20px]">
           <label className="sr-only" htmlFor="note-search">Search titles and topics</label>
           <input className="mb-[15px] w-full rounded-none border-0 border-b border-[#eee] bg-transparent pt-[8px] pb-[12px] text-[14px] placeholder:text-(--fg-2)" id="note-search" type="search" placeholder={catalogType === 'book' ? 'Find a book…' : 'Find a note…'} value={query} onChange={e => setQuery(e.target.value)} />
-          <nav aria-label="Documents">{catalog.map(entry => <a key={entry.id} className="block border-l-2 border-transparent py-[13px] pl-[12px] aria-[current=page]:border-(--fg)" href={`#${entry.type}/${entry.id}`} aria-current={selected?.id === entry.id ? 'page' : undefined}>
+          <nav aria-label="Documents">{catalog.map(entry => <a key={entry.id} className="block border-l-2 border-transparent py-[13px] pl-[12px]" href={`#${entry.type}/${entry.id}`}>
             <strong className="block text-[15px] leading-[1.4] font-normal">{entry.title}</strong><small className="mt-[5px] block text-[12px] leading-normal text-(--fg-2)">{entry.subtitle}</small>
           </a>)}</nav>
           {!catalog.length && <p className="text-[15px] leading-[1.7] text-(--fg-2)">No matching notes.</p>}
-        </aside>
-        <div className={`min-w-0 pr-[20px] pb-[60px] pl-[42px] max-[1100px]:pl-[25px] max-[600px]:px-0 max-[600px]:pb-[40px] ${!selected ? 'max-[600px]:hidden' : ''}`}>
-          <a className="hidden pb-[24px] text-[13px] text-(--fg-2) max-[600px]:block" href={catalogType === 'book' ? '#books' : '#notes'}>← All {catalogType === 'book' ? 'books' : 'notes'}</a>
-          {selected ? <article ref={article} className="w-full focus:outline-none" tabIndex={-1} aria-label="Selected document"><DocumentProperties properties={selected.properties} /><MarkdownContent markdown={selected.markdown} /></article> : <p role="status" className="text-[15px] leading-[1.7] text-(--fg-2)">{id ? 'This note could not be found. Choose one from the list.' : 'Select a note.'}</p>}
-        </div>
+          {id && <p role="status" className="mt-[20px] text-[15px] leading-[1.7] text-(--fg-2)">This note could not be found. Choose one from the list.</p>}
+        </div>}
+        {selected && <div className="min-w-0 pb-[60px] max-[600px]:pb-[40px]">
+          <a className="block pb-[24px] text-[13px] text-(--fg-2)" href={catalogType === 'book' ? '#books' : '#notes'}>← All {catalogType === 'book' ? 'books' : 'notes'}</a>
+          <article ref={article} className="w-full focus:outline-none" tabIndex={-1} aria-label="Selected document"><DocumentProperties properties={selected.properties} /><MarkdownContent markdown={selected.markdown} /></article>
+        </div>}
       </section>}
 
       {/* links section */}
