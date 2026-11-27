@@ -93,7 +93,7 @@ export default function ThinkingSpace({ entries, links }: { entries: DocumentEnt
         </aside>
         <div className={`min-w-0 pr-[20px] pb-[60px] pl-[42px] max-[1100px]:pl-[25px] max-[600px]:px-0 max-[600px]:pb-[40px] ${!selected ? 'max-[600px]:hidden' : ''}`}>
           <a className="hidden pb-[24px] text-[13px] text-(--fg-2) max-[600px]:block" href={catalogType === 'book' ? '#books' : '#notes'}>← All {catalogType === 'book' ? 'books' : 'notes'}</a>
-          {selected ? <article ref={article} className="w-full max-w-[620px] focus:outline-none" tabIndex={-1} aria-label="Selected document"><DocumentProperties properties={selected.properties} /><MarkdownContent markdown={selected.markdown} noteIntro /></article> : <p role="status" className="text-[15px] leading-[1.7] text-(--fg-2)">{id ? 'This note could not be found. Choose one from the list.' : 'Select a note.'}</p>}
+          {selected ? <article ref={article} className="w-full focus:outline-none" tabIndex={-1} aria-label="Selected document"><DocumentProperties properties={selected.properties} /><MarkdownContent markdown={selected.markdown} /></article> : <p role="status" className="text-[15px] leading-[1.7] text-(--fg-2)">{id ? 'This note could not be found. Choose one from the list.' : 'Select a note.'}</p>}
         </div>
       </section>}
 
