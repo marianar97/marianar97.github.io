@@ -4,7 +4,7 @@ title: Mental Models
 # Mental Models 
 [Mental models](https://fs.blog/mental-models/) are blueprints we can use to make sense of the world, interpret information correctly, and understand context. In this note I'm exploring three: urgency versus importance, reversible decisions, and satisficing.
 
-# Urgent vs Important
+## Urgent vs Important
 In the chaotic startup world, we are constantly putting down fires, but then how do we make long-term decisions that require sustained day-to-day commitment? The question here is how to separate urgency from importance, and what to do about it.
 
 Urgency is about time: how soon does something need a response? Importance is about consequences: how much does it matter for my responsibilities, well-being, or longer-term goals?
@@ -21,7 +21,7 @@ Urgent and important tasks need to be addressed immediately, usually within the 
 Ideally, reactive tasks should be kept to a minimum, allowing you to focus on **important but not urgent tasks**, the proactive tasks that help you achieve your long-term goals sustainably.
 
 
-# Reversible decisions: how carefully should I choose?
+## Reversible decisions: how carefully should I choose?
 
 Once something deserves attention, there's another question: how much deliberation does it need?
 
@@ -35,7 +35,7 @@ Quitting a job is different. You might find another one, but you can't assume yo
 That gives me a more concrete question than whether I'm completely sure: **If this turns out badly, what would it cost to undo?** When the cost is small and manageable, trying an option can provide information that more deliberation won't. When the cost is high, there's a stronger reason to investigate before committing.
 
 
-# Satisficing: when can I stop looking?
+## Satisficing: when can I stop looking?
 
 **Satisfice**, a combination of the words _satisfy_ and _suffice_, is a decision-making principle that focuses on choosing an option that meets our criteria rather than searching for the optimal one. The goal is to minimize the time and mental effort spent on decisions while achieving a satisfactory outcome. Decision-makers are generally classified into two categories: maximizers and satisficers.
 

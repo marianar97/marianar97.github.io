@@ -109,7 +109,7 @@ export default function BookPreview({ book }: { book: BookData }) {
   }, []);
 
   return <aside className="min-w-0" aria-label="Book preview">
-    <div ref={stageRef} className={`${styles.stage} relative flex h-[390px] items-center justify-center focus:outline-none max-[1100px]:h-[345px] max-[850px]:h-[330px] max-[600px]:h-[333px]`} tabIndex={0} role="group" aria-label="3D book. Drag to rotate, or use arrow keys. Press Home to reset.">
+    <div ref={stageRef} className={`${styles.stage} focus:outline-none`} tabIndex={0} role="group" aria-label="3D book. Drag to rotate, or use arrow keys. Press Home to reset.">
       <div className={styles.shadow} aria-hidden="true" />
       <div ref={volumeRef} className={`${styles.volume} ${styles.interactiveVolume}`} style={bookStyle(book)} aria-hidden="true"><Book book={book} /></div>
     </div>
