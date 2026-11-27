@@ -3,4 +3,4 @@ as a Founding Engineer. We're building AI that automates work for insurance brok
 
 Previously, I worked at other startups (YC) and big companies ([SoFi](https://www.sofi.com)). I earned my master's at [Carnegie Mellon](https://www.cmu.edu).
 
-Originally from Medellín, Colombia, where I wrote my first program at 13 with Lego Mindstorms after watching The Social Network. Outside of work, you'll find me going down rabbit holes in history and philosophy.
+I wrote my first program at 13 with LEGO Mindstorms. That curiosity eventually brought me from my home country to San Francisco, where I focus on building technology that makes people’s lives better.
