@@ -92,9 +92,12 @@ export default function ThinkingSpace({ entries, links }: { entries: DocumentEnt
           {!catalog.length && <p className="text-[15px] leading-[1.7] text-(--fg-2)">No matching notes.</p>}
           {id && <p role="status" className="mt-[20px] text-[15px] leading-[1.7] text-(--fg-2)">This note could not be found. Choose one from the list.</p>}
         </div>}
-        {selected && <div className="min-w-0 pb-[60px] max-[600px]:pb-[40px]">
+        {selected && <div className="min-w-0 max-w-[600px] pb-[60px] max-[600px]:pb-[40px]">
           <a className="block pb-[24px] text-[13px] text-(--fg-2)" href={catalogType === 'book' ? '#books' : '#notes'}>← All {catalogType === 'book' ? 'books' : 'notes'}</a>
-          <article ref={article} className="w-full focus:outline-none" tabIndex={-1} aria-label="Selected document"><DocumentProperties properties={selected.properties} /><MarkdownContent markdown={selected.markdown} /></article>
+          <article ref={article} className="w-full focus:outline-none" tabIndex={-1} aria-label="Selected document">
+            <DocumentProperties properties={selected.properties} />
+            <MarkdownContent markdown={selected.markdown} variant="note" />
+          </article>
         </div>}
       </section>}
 
