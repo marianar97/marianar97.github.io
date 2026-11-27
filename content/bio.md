@@ -1,6 +1,5 @@
-I'm a Founding Engineer at [Fulcrum](https://www.withfulcrum.com). We're building AI that automates work for insurance brokers, so teams can scale their accounts without scaling their headcount.
-
-I’ve led the development of three of Fulcrum’s core products, together they’ve driven multiple seven digits ARR and saved account managers hundreds of hours.
+I currently work at [Fulcrum](https://www.withfulcrum.com)
+as a Founding Engineer. We're building AI that automates work for insurance brokers. Since joining, I've led the development of three of Fulcrum's core products, which together have driven seven-figure ARR and saved users hundreds of hours.
 
 Previously, I worked at other startups (YC) and big companies ([SoFi](https://www.sofi.com)). I earned my master's at [Carnegie Mellon](https://www.cmu.edu).
 
