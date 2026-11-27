@@ -51,6 +51,11 @@ a.bio-link:hover {
   text-decoration-color: var(--fg);
 }
 
+/* Bold in bio.md marks a "label: value" row; the label is muted, not bold. */
+.bio-label {
+  color: var(--fg-2);
+}
+
 .social-icon {
   color: var(--fg-3);
   transition: color 0.15s ease;
