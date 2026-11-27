@@ -2,7 +2,6 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { books, type DocumentEntry, type DocumentProperty, type LinkItem } from './thinking-space';
 import { parseFrontmatter } from './thinking-space-frontmatter';
-import { renderMarkdown } from './thinking-space-markdown';
 
 const contentRoot = path.join(process.cwd(), 'content/thinking-space');
 
@@ -45,7 +44,7 @@ async function loadNotes(): Promise<DocumentEntry[]> {
       title: textProperty(properties, 'title') ?? id,
       subtitle: textProperty(properties, 'subtitle') ?? '',
       properties: withoutHeader(properties),
-      html: renderMarkdown(body),
+      markdown: body,
     };
   }));
   return notes.sort((left, right) => left.title.localeCompare(right.title));
@@ -60,7 +59,7 @@ async function loadBooks(): Promise<DocumentEntry[]> {
       title: textProperty(properties, 'title') ?? book.title,
       subtitle: textProperty(properties, 'subtitle') ?? '',
       properties: withoutHeader(properties),
-      html: renderMarkdown(body),
+      markdown: body,
     };
   }));
 }

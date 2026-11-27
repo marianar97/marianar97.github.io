@@ -1,5 +1,10 @@
+import Markdown from 'react-markdown';
+
+// Only HTTPS and internal document links are accepted; anything else renders as plain text.
+const safeUrl = (url: string) => /^(#[a-z0-9/-]+|https:\/\/\S+)$/i.test(url) ? url : null;
+
 // Shared reading typography. Layout and width belong to the surrounding view.
-export default function MarkdownContent({ html, noteIntro = false }: { html: string; noteIntro?: boolean }) {
+export default function MarkdownContent({ markdown, noteIntro = false }: { markdown: string; noteIntro?: boolean }) {
   return <div
     className={`w-full text-[18px] leading-[1.75]
       [&_h1]:mb-[16px] [&_h1]:text-[24px] [&_h1]:leading-[1.3] [&_h1]:font-semibold [&_h1]:tracking-[-.02em]
@@ -12,6 +17,19 @@ export default function MarkdownContent({ html, noteIntro = false }: { html: str
       [&_code]:bg-[#fafafa] [&_code]:px-[4px] [&_code]:py-[2px] [&_code]:font-mono [&_code]:text-[14px]
       [&>:first-child]:mt-0
       ${noteIntro ? '[&>p:first-of-type]:mb-[30px] [&>p:first-of-type]:text-[13px] [&>p:first-of-type]:leading-[1.6] [&>p:first-of-type]:text-[var(--fg-2)]' : ''}`}
-    dangerouslySetInnerHTML={{ __html: html }}
-  />;
+  >
+    <Markdown
+      urlTransform={safeUrl}
+      components={{
+        a: ({ href, children }) => {
+          if (!href) return children;
+          return href.startsWith('https:')
+            ? <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+            : <a href={href}>{children}</a>;
+        },
+      }}
+    >
+      {markdown}
+    </Markdown>
+  </div>;
 }

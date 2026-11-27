@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { parseFrontmatter } from '../lib/thinking-space-frontmatter.ts';
-import { renderMarkdown } from '../lib/thinking-space-markdown.ts';
 
 test('reads Obsidian-style scalar and list properties without changing the writing', () => {
   const body = 'A paragraph.\n\n---\n\n#### A small heading\n';
@@ -27,9 +26,4 @@ test('reports malformed, duplicate, nested, and incorrectly typed properties', (
     assert.throws(() => parseFrontmatter(`---\n${yaml}\n---\nBody`));
   }
   assert.throws(() => parseFrontmatter('---\ntitle: Missing delimiter'), /closing/);
-});
-
-test('keeps HTML escaped and renders the fourth-level headings used in book notes', () => {
-  const { body } = parseFrontmatter('---\nauthor: Test\n---\n#### Business\n\n<script>alert(1)</script>');
-  assert.equal(renderMarkdown(body), '<h4>Business</h4><p>&lt;script&gt;alert(1)&lt;/script&gt;</p>');
 });
