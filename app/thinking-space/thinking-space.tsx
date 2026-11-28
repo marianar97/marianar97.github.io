@@ -44,7 +44,7 @@ export default function ThinkingSpace({ entries, links }: { entries: DocumentEnt
         <Link href="/" className="text-[18px] leading-[1.2] tracking-[-.02em] max-[850px]:text-[17px] max-[600px]:text-[20px]">{site.name}</Link>
       </header>
       <nav className={styles.navigation} aria-label="Thinking space">
-        {(['notes', 'shelf', 'links'] as const).map(key => <a key={key} href={`#${key}`} aria-current={section === key ? 'page' : undefined} onClick={() => setQuery('')}
+        {(['shelf', 'notes', 'links'] as const).map(key => <a key={key} href={`#${key}`} aria-current={section === key ? 'page' : undefined} onClick={() => setQuery('')}
           className="transition-colors duration-150">
           {{ shelf: 'Bookshelf', notes: 'Notes', links: 'Links' }[key]}
         </a>)}
