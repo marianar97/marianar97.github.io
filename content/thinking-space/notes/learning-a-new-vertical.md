@@ -9,14 +9,14 @@ That changes when you start working inside one of them. Suddenly, the complexity
 The following is the process I use to understand a new vertical by myself and build a working mental model of how it operates. This process has two phases: get high-quality information, then understand how the system works.
 
 ## Phase 1: Get high-quality information
-1. **Find authoritative sources:** I use Exa.ai, an AI search engine, to find high-quality websites, articles, and industry publications. My go-to prompt is:  
+1. **Find authoritative sources:** I use [Exa.ai](https://exa.ai), an AI search engine, to find high-quality websites, articles, and industry publications. My go-to prompt is:  
     _“Create a table of authoritative resources that explain how the {X} vertical works in detail. Prioritize {types of sources that set the rules in X}. Include the title, author or organization, type of source, a short description, and URL.”_
 
     What counts as authoritative depends on the vertical. In healthcare, the government sets many of the standards. In law, look at government regulations, articles and guides, and top law firms' articles in the type of law you're learning.
     
 2. **Skim all the results.** Spend around 3-5 mins per resource.
 
-3. **Choose 3 or 4 resources and read them thoroughly.** Pick the ones you understand the most and that best suit you. If you know nothing about law, a huge 300-page law won't help you, but an article from a top law firm explaining what the law is about and when it applies might. I use speechify.com when I want to force myself to actually read instead of skim. It reads websites while highlighting the text as it goes.
+3. **Choose 3 or 4 resources and read them thoroughly.** Pick the ones you understand the most and that best suit you. If you know nothing about law, a huge 300-page law won't help you, but an article from a top law firm explaining what the law is about and when it applies might. I use [speechify.com](https://speechify.com) when I want to force myself to actually read instead of skim. It reads websites while highlighting the text as it goes.
 
 4. **Identify the main authorities:** from the resources you've read, note the organizations that set standards and the main trade publications. These will become your recurring reading list. 
 
