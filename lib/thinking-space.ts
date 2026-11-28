@@ -47,5 +47,41 @@ export const books: Book[] = [
     "thought": "Demis Hassabis, DeepMind, and the Quest for Superintelligence",
     "motif": "<path d=\"M50 50C35 22 10 22 10 50s25 28 40 0 40-28 40 0-25 28-40 0Z\"/>",
     "number": 2
+  },
+  {
+    "id": "seeking-wisdom",
+    "cover": {
+      "src": "/thinking-space/covers/seeking-wisdom.jpg",
+      "width": 280,
+      "height": 450,
+      "source": "https://openlibrary.org/works/OL9288328W",
+      "isbn": "9781578644285"
+    },
+    "title": "Seeking Wisdom",
+    "author": "Peter Bevelin",
+    "color": "#0b0b0b",
+    "foil": "#f0efe9",
+    "lean": 0.4,
+    "thought": "From Darwin to Munger",
+    "motif": "<path d=\"M20 20h60v60H20zM40 20v60M60 20v60M20 40h60M20 60h60\"/>",
+    "number": 3
+  },
+  {
+    "id": "greek-lessons",
+    "cover": {
+      "src": "/thinking-space/covers/greek-lessons.jpg",
+      "width": 298,
+      "height": 450,
+      "source": "https://www.penguinrandomhouse.com/books/717358/greek-lessons-by-han-kang/",
+      "isbn": "9780593595275"
+    },
+    "title": "Greek Lessons",
+    "author": "Han Kang",
+    "color": "#f3f3f1",
+    "foil": "#0b6f78",
+    "lean": -0.7,
+    "thought": "Where words fall away, a language is still learned.",
+    "motif": "<path d=\"M66 36C60 56 52 64 42 64c-8 0-12-6-12-14s5-14 12-14c10 0 16 10 24 28M74 64h2M82 64h2M90 64h1\"/>",
+    "number": 4
   }
 ];
