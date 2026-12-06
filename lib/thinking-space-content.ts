@@ -43,7 +43,9 @@ async function loadNotes(): Promise<DocumentEntry[]> {
       type: 'note' as const,
       title: textProperty(properties, 'title') ?? id,
       subtitle: textProperty(properties, 'subtitle') ?? '',
-      properties: withoutHeader(properties),
+      date: textProperty(properties, 'date'),
+      // The date appears in the list of notes, not on the note itself.
+      properties: withoutHeader(properties).filter(property => property.name !== 'date'),
       markdown: body,
     };
   }));

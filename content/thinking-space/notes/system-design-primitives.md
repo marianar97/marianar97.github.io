@@ -1,5 +1,6 @@
 ---
 title: System Design Primitives
+date: 2026-12-05
 ---
 
 # System Design Primitives

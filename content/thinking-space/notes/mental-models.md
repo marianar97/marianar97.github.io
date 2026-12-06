@@ -1,5 +1,6 @@
 ---
 title: Mental Models
+date: 2026-11-27
 ---
 # Mental Models 
 [Mental models](https://fs.blog/mental-models/) are blueprints we can use to make sense of the world, interpret information correctly, and understand context. In this note I'm exploring three: urgency versus importance, reversible decisions, and satisficing.
