@@ -1,0 +1,88 @@
+.contents {
+  position: fixed;
+  top: 50%;
+  right: 14px;
+  z-index: 20;
+  translate: 0 -50%;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  animation: appear 0.3s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+/* The padding makes the lines an easier target for the pointer. */
+.lines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 14px 8px 14px 18px;
+}
+
+.lines span {
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: #d4d4d4;
+  transition: background-color 0.15s ease;
+}
+
+.lines span[data-level="3"] { width: 9px; }
+.lines span[data-active] { background: var(--fg); }
+
+/* The card covers the lines. It stays in the page while hidden so the keyboard can reach its links. */
+.card {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: max-content;
+  max-width: 280px;
+  max-height: 70dvh;
+  padding: 10px 18px;
+  overflow-y: auto;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 6%);
+  opacity: 0;
+  pointer-events: none;
+  translate: 6px -50%;
+  transition: opacity 0.15s ease, translate 0.15s ease;
+}
+
+.contents:is(:hover, :focus-within) .card {
+  opacity: 1;
+  pointer-events: auto;
+  translate: 0 -50%;
+}
+
+.card a {
+  display: block;
+  padding-block: 5px;
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 1.45;
+  transition: color 0.15s ease;
+}
+
+.card a[aria-current] { color: var(--fg); }
+.card li[data-level="3"] a { padding-left: 12px; }
+
+/* The card scrolls when it is long, so the focus outline stays close enough not to be clipped. */
+.card a:focus-visible { outline-offset: 1px; }
+
+@media (hover: hover) {
+  .card a:hover { color: var(--fg); }
+}
+
+/* Small screens have no free edge for the lines. */
+@media (width < 850px) {
+  .contents { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contents { animation: none; }
+  .card { transition: none; }
+}

@@ -8,6 +8,7 @@ import Book, { bookStyle } from './book';
 import BookPreview from './book-preview';
 import DocumentProperties from './document-properties';
 import MarkdownContent from './markdown-content';
+import TableOfContents from './table-of-contents';
 import bookEffects from './book.module.css';
 import styles from './thinking-space.module.css';
 
@@ -99,6 +100,7 @@ export default function ThinkingSpace({ entries, links }: { entries: DocumentEnt
             <DocumentProperties properties={selected.properties} />
             <MarkdownContent markdown={selected.markdown} variant="note" />
           </article>
+          {selected.type === 'note' && <TableOfContents article={article} path={`note/${selected.id}`} />}
         </div>}
       </section>}
 
