@@ -6,7 +6,7 @@ import { site } from '@/lib/content';
 import { books, type DocumentEntry, type LinkItem } from '@/lib/thinking-space';
 import Book, { bookStyle } from './book';
 import BookPreview from './book-preview';
-import DocumentProperties from './document-properties';
+import DocumentProperties, { formatDate } from './document-properties';
 import MarkdownContent from './markdown-content';
 import TableOfContents from './table-of-contents';
 import bookEffects from './book.module.css';
@@ -85,8 +85,9 @@ export default function ThinkingSpace({ entries, links }: { entries: DocumentEnt
         {!selected && <div className="pb-[20px]">
           <label className="sr-only" htmlFor="note-search">Search titles and topics</label>
           <input className="mb-[15px] w-full rounded-none border-0 border-b border-[#eee] bg-transparent pt-[8px] pb-[12px] text-[14px] outline-hidden transition-colors duration-150 placeholder:text-(--fg-2) focus:border-(--fg-2)" id="note-search" type="search" placeholder={catalogType === 'book' ? 'Find a book…' : 'Find a note…'} value={query} onChange={e => setQuery(e.target.value)} />
-          <nav aria-label="Documents">{catalog.map(entry => <a key={entry.id} className="block border-l-2 border-transparent py-[13px] pl-[12px] transition-opacity duration-150 hover:opacity-60" href={`#${entry.type}/${entry.id}`}>
-            <strong className="block text-[15px] leading-[1.4] font-normal">{entry.title}</strong><small className="mt-[5px] block text-[12px] leading-normal text-(--fg-2)">{entry.subtitle}</small>
+          <nav aria-label="Documents">{catalog.map(entry => <a key={entry.id} className="flex items-baseline justify-between gap-[20px] border-l-2 border-transparent py-[13px] pl-[12px] transition-opacity duration-150 hover:opacity-60" href={`#${entry.type}/${entry.id}`}>
+            <span><strong className="block text-[15px] leading-[1.4] font-normal">{entry.title}</strong><small className="mt-[5px] block text-[12px] leading-normal text-(--fg-2)">{entry.subtitle}</small></span>
+            {entry.date && <time className="shrink-0 text-[12px] text-(--fg-2) tabular-nums" dateTime={entry.date}>{formatDate(entry.date)}</time>}
           </a>)}</nav>
           {!catalog.length && <p className="text-[15px] leading-[1.7] text-(--fg-2)">No matching notes.</p>}
           {id && <p role="status" className="mt-[20px] text-[15px] leading-[1.7] text-(--fg-2)">This note could not be found. Choose one from the list.</p>}

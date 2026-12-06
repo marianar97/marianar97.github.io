@@ -1,15 +1,18 @@
 import type { DocumentProperty, PropertyScalar } from '@/lib/thinking-space';
 import styles from './thinking-space.module.css';
 
+// Shows a date written as YYYY-MM-DD like "Nov 27, 2026". Other text is returned as it is.
+export function formatDate(value: string) {
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.valueOf()) ? value : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
 function Value({ value, label }: { value: PropertyScalar; label: string }) {
   if (typeof value === 'boolean') return <input className="h-[15px] w-[15px] align-middle accent-[var(--fg)]" type="checkbox" checked={value} disabled aria-label={label} />;
   if (typeof value === 'string' && /^https:\/\/\S+$/.test(value)) {
     return <a className="underline decoration-[#eee] underline-offset-[3px]" href={value} target="_blank" rel="noopener noreferrer">{value}</a>;
   }
-  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    const date = new Date(`${value}T00:00:00Z`);
-    if (!Number.isNaN(date.valueOf())) return <time dateTime={value}>{date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>;
-  }
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return <time dateTime={value}>{formatDate(value)}</time>;
   return <>{String(value)}</>;
 }
 

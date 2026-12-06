@@ -1,5 +1,6 @@
 ---
 title: Learning a new vertical by yourself (and AI)
+date: 2026-11-27
 ---
 # Learning a new vertical by yourself (and AI)
 We interact with complex industries every day: finance, healthcare, real estate, among many others. As consumers, we usually don't need to understand their inner workings; much of that complexity is abstracted away. For example, you don’t need to understand authorization, settlement, credit card networks, or interchange fees to use your credit card. 
