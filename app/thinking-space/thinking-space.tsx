@@ -7,6 +7,7 @@ import { books, type DocumentEntry, type LinkItem } from '@/lib/thinking-space';
 import Book, { bookStyle } from './book';
 import BookPreview from './book-preview';
 import DocumentProperties, { formatDate } from './document-properties';
+import Links from './links';
 import MarkdownContent from './markdown-content';
 import TableOfContents from './table-of-contents';
 import bookEffects from './book.module.css';
@@ -103,11 +104,7 @@ export default function ThinkingSpace({ entries, links }: { entries: DocumentEnt
       </section>}
 
       {/* links section */}
-      {section === 'links' && <section className="max-w-[680px]" aria-label="Saved links">
-        {links.map(link => <a key={link.href} className="flex items-center justify-between gap-[20px] border-b border-[#eee] py-[21px] transition-opacity duration-150 first:pt-[5px] hover:opacity-60" href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.title} — opens in a new tab`}>
-          <span><strong className="mb-[5px] block text-[16px] leading-normal font-normal">{link.title}</strong><small className="text-[12px] text-(--fg-2)">{new URL(link.href).hostname}</small></span><span aria-hidden="true">↗</span>
-        </a>)}
-      </section>}
+      {section === 'links' && <Links links={links} tag={id} />}
     </div>
   </div>;
 }
