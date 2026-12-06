@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Markdown from 'react-markdown';
 import rehypeRaw from 'rehype-raw';
 import rehypeSlug from 'rehype-slug';
@@ -5,8 +6,9 @@ import remarkGfm from 'remark-gfm';
 import rehypeTableLists from '@/lib/rehype-table-lists';
 import styles from './markdown-content.module.css';
 
-// Only HTTPS and internal document links are accepted; anything else renders as plain text.
-const safeUrl = (url: string) => /^(#[a-z0-9/-]+|https:\/\/\S+)$/i.test(url) ? url : null;
+// Only HTTPS links, links to a heading ("#summary"), and links to another page of this site
+// ("/thinking-space/notes/mental-models") are accepted; anything else renders as plain text.
+const safeUrl = (url: string) => /^(#[a-z0-9-]+|\/[a-z0-9/-]+(#[a-z0-9-]+)?|https:\/\/\S+)$/i.test(url) ? url : null;
 
 export default function MarkdownContent({ markdown }: { markdown: string }) {
   return <div className={styles.prose}>
@@ -19,9 +21,8 @@ export default function MarkdownContent({ markdown }: { markdown: string }) {
       components={{
         a: ({ href, children }) => {
           if (!href) return children;
-          return href.startsWith('https:')
-            ? <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
-            : <a href={href}>{children}</a>;
+          if (href.startsWith('https:')) return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
+          return href.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href}>{children}</a>;
         },
         // Wide tables scroll sideways instead of overflowing the reading column on small screens.
         table: ({ children }) => <div className={styles.tableScroll}><table>{children}</table></div>,

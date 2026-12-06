@@ -17,7 +17,7 @@ function scrollToHeading(id: string, smooth = true) {
 }
 
 // Reads the note's titles and subtitles from the page and tracks which one the reader has reached.
-function useHeadings(article: RefObject<HTMLElement | null>, path: string) {
+function useHeadings(article: RefObject<HTMLElement | null>) {
   const [headings, setHeadings] = useState<Heading[]>([]);
   const [activeId, setActiveId] = useState<string>();
 
@@ -32,8 +32,9 @@ function useHeadings(article: RefObject<HTMLElement | null>, path: string) {
     };
     const firstFrame = requestAnimationFrame(() => {
       setHeadings(elements.map(element => ({ id: element.id, text: element.textContent ?? '', level: Number(element.tagName[1]) })));
-      // A link copied from the table of contents ends with the heading's id.
-      const linked = window.location.hash.split('/')[2];
+      // A link to a heading ends with "#" and the heading's id. The browser has already jumped to it;
+      // this leaves the usual space above it.
+      const linked = decodeURIComponent(window.location.hash.slice(1));
       if (linked) scrollToHeading(linked, false);
       update();
     });
@@ -49,25 +50,26 @@ function useHeadings(article: RefObject<HTMLElement | null>, path: string) {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', onScroll);
     };
-  }, [article, path]);
+  }, [article]);
 
   return { headings, activeId };
 }
 
 // One short line per heading at the right edge of the screen, like a small map of the note.
-// The headings' names appear in a card on hover or keyboard focus. `path` is the open note's
-// hash, such as "note/mental-models".
-export default function TableOfContents({ article, path }: { article: RefObject<HTMLElement | null>; path: string }) {
-  const { headings, activeId } = useHeadings(article, path);
+// The headings' names appear in a card on hover or keyboard focus.
+export default function TableOfContents({ article }: { article: RefObject<HTMLElement | null> }) {
+  const { headings, activeId } = useHeadings(article);
   // A single heading is not worth a table of contents.
   if (headings.length < 2) return null;
 
   const navigate = (event: MouseEvent, id: string) => {
     // A modified click opens the link in a new tab, as usual.
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-    // Scrolling here, instead of following the link, keeps the page's hash on the note itself.
+    // Scrolling here, instead of following the link, leaves space above the heading. The address
+    // still takes the heading's id, so it can be copied.
     event.preventDefault();
     scrollToHeading(id);
+    window.history.replaceState(null, '', `#${id}`);
   };
 
   return <nav className={styles.contents} aria-label="On this page">
@@ -76,7 +78,7 @@ export default function TableOfContents({ article, path }: { article: RefObject<
     </div>
     <ol className={styles.card}>
       {headings.map(({ id, text, level }) => <li key={id} data-level={level}>
-        <a href={`#${path}/${id}`} aria-current={id === activeId ? 'location' : undefined} onClick={event => navigate(event, id)}>{text}</a>
+        <a href={`#${id}`} aria-current={id === activeId ? 'location' : undefined} onClick={event => navigate(event, id)}>{text}</a>
       </li>)}
     </ol>
   </nav>;

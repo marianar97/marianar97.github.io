@@ -41,7 +41,7 @@ async function markdownIds(folder: string) {
   return names.filter(name => name.endsWith('.md')).map(name => name.slice(0, -'.md'.length));
 }
 
-async function loadNotes(): Promise<DocumentEntry[]> {
+export async function loadNotes(): Promise<DocumentEntry[]> {
   const ids = await markdownIds('notes');
   const notes = await Promise.all(ids.map(async id => {
     const { body, properties } = await readDocument('notes', id);
@@ -59,7 +59,7 @@ async function loadNotes(): Promise<DocumentEntry[]> {
   return notes.sort((left, right) => left.title.localeCompare(right.title));
 }
 
-async function loadBooks(): Promise<DocumentEntry[]> {
+export async function loadBooks(): Promise<DocumentEntry[]> {
   return Promise.all(books.map(async book => {
     const { body, properties } = await readDocument('books', book.id);
     return {
@@ -73,7 +73,7 @@ async function loadBooks(): Promise<DocumentEntry[]> {
   }));
 }
 
-async function loadLinks(): Promise<LinkItem[]> {
+export async function loadLinks(): Promise<LinkItem[]> {
   const ids = await markdownIds('links');
   const links = await Promise.all(ids.map(async id => {
     const file = `links/${id}.md`;
@@ -86,9 +86,4 @@ async function loadLinks(): Promise<LinkItem[]> {
     };
   }));
   return links.sort((left, right) => left.title.localeCompare(right.title));
-}
-
-export async function loadThinkingSpaceContent() {
-  const [bookEntries, noteEntries, links] = await Promise.all([loadBooks(), loadNotes(), loadLinks()]);
-  return { entries: [...bookEntries, ...noteEntries], links };
 }

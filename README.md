@@ -1,7 +1,9 @@
 # marianaramirezduque.com
 
-Personal website for Mariana Ramirez Duque. Two pages: a home page with bio
-and portrait, and `/links`.
+Personal website for Mariana Ramirez Duque: a home page with bio and portrait,
+and the thinking space — a bookshelf (`/thinking-space`), notes
+(`/thinking-space/notes`), and links (`/thinking-space/links`). Each note and
+book has its own page, such as `/thinking-space/notes/mental-models`.
 
 ## Stack
 
