@@ -1,5 +1,7 @@
 import Markdown from 'react-markdown';
+import rehypeRaw from 'rehype-raw';
 import remarkGfm from 'remark-gfm';
+import rehypeTableLists from '@/lib/rehype-table-lists';
 import styles from './markdown-content.module.css';
 
 // Only HTTPS and internal document links are accepted; anything else renders as plain text.
@@ -12,6 +14,8 @@ export default function MarkdownContent({ markdown, variant = 'annotation' }: {
   return <div className={variant === 'note' ? `${styles.prose} ${styles.note}` : styles.prose}>
     <Markdown
       remarkPlugins={[remarkGfm]}
+      // rehypeRaw renders the HTML written inside notes, such as <br> line breaks in table cells.
+      rehypePlugins={[rehypeRaw, rehypeTableLists]}
       urlTransform={safeUrl}
       components={{
         a: ({ href, children }) => {
