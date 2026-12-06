@@ -8,11 +8,8 @@ import styles from './markdown-content.module.css';
 // Only HTTPS and internal document links are accepted; anything else renders as plain text.
 const safeUrl = (url: string) => /^(#[a-z0-9/-]+|https:\/\/\S+)$/i.test(url) ? url : null;
 
-export default function MarkdownContent({ markdown, variant = 'annotation' }: {
-  markdown: string;
-  variant?: 'note' | 'annotation';
-}) {
-  return <div className={variant === 'note' ? `${styles.prose} ${styles.note}` : styles.prose}>
+export default function MarkdownContent({ markdown }: { markdown: string }) {
+  return <div className={styles.prose}>
     <Markdown
       remarkPlugins={[remarkGfm]}
       // rehypeRaw renders the HTML written inside notes, such as <br> line breaks in table cells.

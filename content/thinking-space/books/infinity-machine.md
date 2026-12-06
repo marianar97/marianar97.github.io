@@ -19,9 +19,9 @@ This book follows the life of Demis Hassabis, the founder of DeepMind, from his 
 
 It also traces the evolution of artificial intelligence over the years, from early symbolic and classical machine-learning approaches to deep learning, reinforcement learning, and modern neural networks.
 
-## **Concepts**
+## Concepts
 
-### **Emergence**
+### Emergence
 
 How a complex entity has property and behaviors that their components don't on their own, and **emerge** only when they interact together
 
