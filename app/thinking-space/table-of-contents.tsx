@@ -30,19 +30,22 @@ function useHeadings(article: RefObject<HTMLElement | null>, path: string) {
       const reached = elements.filter(element => atEnd || element.getBoundingClientRect().top <= SCROLL_OFFSET + 48);
       setActiveId(reached.at(-1)?.id);
     };
-    let frame = requestAnimationFrame(() => {
+    const firstFrame = requestAnimationFrame(() => {
       setHeadings(elements.map(element => ({ id: element.id, text: element.textContent ?? '', level: Number(element.tagName[1]) })));
       // A link copied from the table of contents ends with the heading's id.
       const linked = window.location.hash.split('/')[2];
       if (linked) scrollToHeading(linked, false);
       update();
     });
+    // Scrolling has its own frame, so a scroll that comes before the first frame cannot cancel it.
+    let frame = 0;
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(update);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
+      cancelAnimationFrame(firstFrame);
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', onScroll);
     };

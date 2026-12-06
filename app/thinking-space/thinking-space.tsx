@@ -12,10 +12,6 @@ import TableOfContents from './table-of-contents';
 import bookEffects from './book.module.css';
 import styles from './thinking-space.module.css';
 
-// Edit this one Tailwind class to change the width of all book annotations.
-// Examples: 'max-w-[680px]', 'max-w-[960px]', or 'max-w-none'.
-const ANNOTATION_WIDTH = 'max-w-[900px]';
-
 function subscribeToHash(onChange: () => void) {
   window.addEventListener('hashchange', onChange);
   return () => window.removeEventListener('hashchange', onChange);
@@ -77,10 +73,11 @@ export default function ThinkingSpace({ entries, links }: { entries: DocumentEnt
               <DocumentProperties properties={selected.properties.some(property => property.name === 'author') ? selected.properties : [{ name: 'author', value: book.author }, ...selected.properties]} />
             </div>
           </div>
-          <div data-book-annotations className={`${ANNOTATION_WIDTH} mt-8 w-full border-t border-[#eee] pt-[38px] pb-[60px] max-[600px]:mt-[28px] max-[600px]:pt-[28px]`}>
+          <div className={`${styles.readingColumn} mt-8 border-t border-[#eee] pt-[38px] pb-[60px] max-[600px]:mt-[28px] max-[600px]:pt-[28px]`}>
             <MarkdownContent markdown={selected.markdown} />
           </div>
         </article>
+        <TableOfContents article={article} path={`book/${book.id}`} />
       </section>}
 
       {/* notes section */}
@@ -98,7 +95,7 @@ export default function ThinkingSpace({ entries, links }: { entries: DocumentEnt
           <a className="block pb-[24px] text-[13px] text-(--fg-2)" href={catalogType === 'book' ? '#books' : '#notes'}>← All {catalogType === 'book' ? 'books' : 'notes'}</a>
           <article ref={article} className="w-full focus:outline-none" tabIndex={-1} aria-label="Selected document">
             <DocumentProperties properties={selected.properties} />
-            <MarkdownContent markdown={selected.markdown} variant="note" />
+            <MarkdownContent markdown={selected.markdown} />
           </article>
           {selected.type === 'note' && <TableOfContents article={article} path={`note/${selected.id}`} />}
         </div>}

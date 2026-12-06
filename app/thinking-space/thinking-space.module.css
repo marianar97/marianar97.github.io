@@ -1,4 +1,5 @@
 .layout {
+  --note-width: 600px;
   container-type: inline-size;
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -48,10 +49,11 @@
   padding-block: 10px;
 }
 
-.readingColumn {
-  --note-width: 600px;
-  max-width: var(--note-width);
-  /* Center in the full layout while respecting the space reserved for navigation. */
+.readingColumn { max-width: var(--note-width); }
+
+/* Center the reading column in the full layout while respecting the space reserved for navigation.
+   A book's header starts at the same left edge as the text below it. */
+.readingColumn, .bookHeader {
   margin-inline-start: max(0px, calc(100% - 50cqw - var(--note-width) / 2));
 }
 
