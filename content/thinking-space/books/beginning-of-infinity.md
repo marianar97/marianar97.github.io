@@ -7,6 +7,16 @@ genres:
   - Nonfiction
   - Physics
   - History
+shelf-order: 1
+shelf-color: "#111414"
+shelf-foil: "#eeeae2"
+shelf-lean: 0.6
+shelf-thought: A better question can open a much bigger door.
+shelf-motif: steps
+shelf-cover-width: 290
+shelf-cover-height: 450
+shelf-cover-source: https://www.penguinrandomhouse.com/books/293575/the-beginning-of-infinity-by-david-deutsch/
+shelf-cover-isbn: "9780143121350"
 ---
 I decided to read this book because I needed an answer. How do I know I know? I constantly wonder which of the things we take for granted are wrong and which of today’s theories will become obsolete next. What will our descendants find hard to believe we ever took seriously? Where are the gaps in my own reasoning? How do I get from what I’ve observed to what I believe is true?
 
