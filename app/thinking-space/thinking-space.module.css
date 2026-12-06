@@ -7,7 +7,9 @@
   color: var(--fg);
 }
 
-.layout :is(a, input):focus-visible {
+/* The search field shows focus with its underline instead: a text field counts as
+   focus-visible on every click, so an outline would box it whenever someone types. */
+.layout a:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 5px;
 }
