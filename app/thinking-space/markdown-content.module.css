@@ -92,15 +92,45 @@
   line-height: 1.6;
 }
 
+/* Columns keep a readable width; when they no longer fit, the table scrolls sideways. */
 .prose :is(th, td) {
-  padding: 10px;
+  min-width: 9em;
+  padding: 14px 16px;
   border-bottom: 1px solid #eee;
+  text-align: left;
   vertical-align: top;
 }
 
+/* The first column lines up with the text above and below the table. */
+.prose :is(th, td):first-child { padding-left: 0; }
+
+/* Lists in a cell stay tight so their first line sits level with the neighboring cells. */
+.prose td ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.prose td li { margin-block: 0; padding-left: 2px; }
+.prose td li + li { margin-top: 4px; }
+
 .prose th {
-  text-align: left;
+  padding-block: 10px;
+  border-bottom-color: #ddd;
+  color: var(--fg-2);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 12px;
   font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* On wide screens a note's tables grow past the reading column, toward the right edge of the page. */
+@container (width > 1136px) {
+  .note .tableScroll {
+    width: max-content;
+    min-width: 100%;
+    max-width: min(900px, calc(50cqw + var(--note-width) / 2));
+  }
 }
 
 .prose code {
