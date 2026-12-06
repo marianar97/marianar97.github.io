@@ -10,6 +10,13 @@ function textProperty(properties: DocumentProperty[], name: string) {
   return typeof value === 'string' ? value : undefined;
 }
 
+// A property written as one value or as a list reads the same way.
+function listProperty(properties: DocumentProperty[], name: string) {
+  const value = properties.find(property => property.name === name)?.value;
+  if (value === undefined) return [];
+  return (Array.isArray(value) ? value : [value]).map(String);
+}
+
 function withoutHeader(properties: DocumentProperty[]) {
   return properties.filter(property => !['title', 'subtitle'].includes(property.name));
 }
@@ -75,6 +82,7 @@ async function loadLinks(): Promise<LinkItem[]> {
       title: requireText(properties, 'title', file),
       date: requireText(properties, 'date', file),
       href: requireText(properties, 'href', file),
+      tags: listProperty(properties, 'tags'),
     };
   }));
   return links.sort((left, right) => left.title.localeCompare(right.title));

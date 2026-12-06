@@ -12,7 +12,7 @@ export interface DocumentEntry {
 }
 export type PropertyScalar = string | number | boolean;
 export interface DocumentProperty { name: string; value: PropertyScalar | PropertyScalar[] }
-export interface LinkItem { title: string; date: string; href: string }
+export interface LinkItem { title: string; date: string; href: string; tags: string[] }
 export const books: Book[] = [
   {
     "id": "beginning-of-infinity",
