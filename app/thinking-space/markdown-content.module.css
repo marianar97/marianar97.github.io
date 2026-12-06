@@ -87,14 +87,16 @@
 
 .prose table {
   width: 100%;
-  border-collapse: collapse;
+  /* Separate borders, unlike collapsed ones, stay with the header row while it is stuck. */
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 15px;
   line-height: 1.6;
 }
 
 /* Columns keep a readable width; when they no longer fit, the table scrolls sideways. */
 .prose :is(th, td) {
-  min-width: 9em;
+  min-width: 10em;
   padding: 14px 16px;
   border-bottom: 1px solid #eee;
   text-align: left;
@@ -114,6 +116,9 @@
 .prose td li + li { margin-top: 4px; }
 
 .prose th {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
   padding-block: 10px;
   border-bottom-color: #ddd;
   color: var(--fg-2);
@@ -124,12 +129,14 @@
   text-transform: uppercase;
 }
 
-/* On wide screens a note's tables grow past the reading column, toward the right edge of the page. */
+/* On wide screens a note's tables grow past the reading column, toward the right edge of the page.
+   With that room they stop scrolling sideways, which lets the header row stick to the top of the page. */
 @container (width > 1136px) {
   .note .tableScroll {
     width: max-content;
     min-width: 100%;
     max-width: min(900px, calc(50cqw + var(--note-width) / 2));
+    overflow-x: visible;
   }
 }
 
