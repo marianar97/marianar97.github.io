@@ -40,7 +40,7 @@ export default function RootLayout({
               plausible.init = plausible.init || function (options) {
                 plausible.o = options || {};
               };
-              plausible.init({ hashBasedRouting: true });
+              plausible.init();
             `,
           }}
         />

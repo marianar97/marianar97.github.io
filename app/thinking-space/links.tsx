@@ -1,13 +1,29 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
 import type { LinkItem } from '@/lib/thinking-space';
 
 type Tag = { name: string; slug: string; count: number };
 
 const tagSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-// The chosen tag lives in the address as "#links/ai", so each choice is an ordinary link and the back button works.
-const tagHref = (slug: string) => slug ? `#links/${slug}` : '#links';
+
+// The chosen tag lives in the address as "/thinking-space/links#ai". A filtered list is the same
+// page showing fewer links, so choosing a tag keeps the search text and loads nothing.
+function subscribeToHash(onChange: () => void) {
+  window.addEventListener('hashchange', onChange);
+  return () => window.removeEventListener('hashchange', onChange);
+}
+const getHash = () => window.location.hash.slice(1);
+const serverHash = () => '';
+
+// "All" takes the tag out of the address. Changing the address this way is not announced, so the list is told here.
+function showAll(event: MouseEvent) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  if (!window.location.hash) return;
+  window.history.pushState(null, '', window.location.pathname);
+  window.dispatchEvent(new HashChangeEvent('hashchange'));
+}
 
 // The tags in use, most used first.
 function countTags(links: LinkItem[]): Tag[] {
@@ -48,15 +64,16 @@ function TagMenu({ filters, active }: { filters: Tag[]; active?: Tag }) {
       <svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3.75 5 6.75 8 3.75" /></svg>
     </button>
     {open && <nav aria-label="Filter links by tag" className="absolute top-full right-0 z-20 mt-[8px] min-w-[186px] rounded-[12px] border border-[#eee] bg-(--bg) px-[18px] py-[10px] shadow-[0_8px_30px_rgb(0_0_0/6%)]" onClick={() => setOpen(false)}>
-      {filters.map(filter => <a key={filter.slug} href={tagHref(filter.slug)} aria-current={filter.slug === (active?.slug ?? '') ? 'true' : undefined} className="flex justify-between gap-[28px] py-[5px] text-[13px] leading-[1.45] text-(--fg-2) transition-colors duration-150 hover:text-(--fg) aria-[current=true]:text-(--fg)">
+      {filters.map(filter => <a key={filter.slug} href={filter.slug ? `#${filter.slug}` : '/thinking-space/links'} onClick={filter.slug ? undefined : showAll} aria-current={filter.slug === (active?.slug ?? '') ? 'true' : undefined} className="flex justify-between gap-[28px] py-[5px] text-[13px] leading-[1.45] text-(--fg-2) transition-colors duration-150 hover:text-(--fg) aria-[current=true]:text-(--fg)">
         {filter.name}<span className="tabular-nums opacity-55">{filter.count}</span>
       </a>)}
     </nav>}
   </span>;
 }
 
-// Saved links under a search field, with a tag filter. `tag` is the tag named in the address.
-export default function Links({ links, tag }: { links: LinkItem[]; tag?: string }) {
+// Saved links under a search field, with a tag filter.
+export default function Links({ links }: { links: LinkItem[] }) {
+  const tag = useSyncExternalStore(subscribeToHash, getHash, serverHash);
   const [query, setQuery] = useState('');
   const tags = countTags(links);
   const active = tags.find(item => item.slug === tag);
