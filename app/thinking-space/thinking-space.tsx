@@ -86,7 +86,7 @@ export default function ThinkingSpace({ entries, links }: { entries: DocumentEnt
       {showReader && !book && <section className="min-h-[65vh] min-w-0 max-[600px]:min-h-0" aria-label="Notes reader">
         {!selected && <div className="pb-[20px]">
           <label className="sr-only" htmlFor="note-search">Search titles and topics</label>
-          <input className="mb-[15px] w-full rounded-none border-0 border-b border-[#eee] bg-transparent pt-[8px] pb-[12px] text-[14px] placeholder:text-(--fg-2)" id="note-search" type="search" placeholder={catalogType === 'book' ? 'Find a book…' : 'Find a note…'} value={query} onChange={e => setQuery(e.target.value)} />
+          <input className="mb-[15px] w-full rounded-none border-0 border-b border-[#eee] bg-transparent pt-[8px] pb-[12px] text-[14px] outline-hidden transition-colors duration-150 placeholder:text-(--fg-2) focus:border-(--fg-2)" id="note-search" type="search" placeholder={catalogType === 'book' ? 'Find a book…' : 'Find a note…'} value={query} onChange={e => setQuery(e.target.value)} />
           <nav aria-label="Documents">{catalog.map(entry => <a key={entry.id} className="block border-l-2 border-transparent py-[13px] pl-[12px] transition-opacity duration-150 hover:opacity-60" href={`#${entry.type}/${entry.id}`}>
             <strong className="block text-[15px] leading-[1.4] font-normal">{entry.title}</strong><small className="mt-[5px] block text-[12px] leading-normal text-(--fg-2)">{entry.subtitle}</small>
           </a>)}</nav>
