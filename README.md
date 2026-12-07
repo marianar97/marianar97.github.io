@@ -24,7 +24,7 @@ npm run dev     # http://localhost:3000
 
 ```bash
 npm run build   # static export to out/
-npm run lint    # eslint (not run in CI)
+npm run check   # lint, type check, tests, content check, markdownlint
 ```
 
 To preview the exported site exactly as it deploys:
@@ -32,3 +32,6 @@ To preview the exported site exactly as it deploys:
 ```bash
 npm run build && (cd out && python3 -m http.server 3000)
 ```
+
+Every commit and every pull request runs `npm run check`. `AGENTS.md` explains how to add a note, a
+link, or a book, and the conventions the code follows.
