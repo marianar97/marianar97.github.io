@@ -102,8 +102,8 @@ The `shelf-` properties are not shown on the page. A new back-cover drawing is a
 
 - GitHub-flavored Markdown, and HTML written in a note is rendered.
 - A list inside a table cell is written as `- one<br>- two`.
-- Links may be `https://…` (opens in a new tab), `#heading`, or `/thinking-space/…`. Any other link
-  is rendered as plain text.
+- Links may be `https://…` (opens in a new tab), `#heading`, or a path on this site such as
+  `/thinking-space/…`. Any other link is rendered as plain text.
 
 ### Elsewhere
 
