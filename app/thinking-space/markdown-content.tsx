@@ -4,11 +4,8 @@ import rehypeRaw from 'rehype-raw';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 import rehypeTableLists from '@/lib/rehype-table-lists';
+import { safeUrl } from '@/lib/safe-url';
 import styles from './markdown-content.module.css';
-
-// Only HTTPS links, links to a heading ("#summary"), and links to another page of this site
-// ("/thinking-space/notes/mental-models") are accepted; anything else renders as plain text.
-const safeUrl = (url: string) => /^(#[a-z0-9-]+|\/[a-z0-9/-]+(#[a-z0-9-]+)?|https:\/\/\S+)$/i.test(url) ? url : null;
 
 export default function MarkdownContent({ markdown }: { markdown: string }) {
   return <div className={styles.prose}>

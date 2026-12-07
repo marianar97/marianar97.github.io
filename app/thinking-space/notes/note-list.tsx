@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { formatDate } from '@/lib/format-date';
 import type { DocumentEntry } from '@/lib/thinking-space';
-import { formatDate } from '../document-properties';
 
 export default function NoteList({ notes }: { notes: Pick<DocumentEntry, 'id' | 'title' | 'subtitle' | 'date'>[] }) {
   const [query, setQuery] = useState('');
