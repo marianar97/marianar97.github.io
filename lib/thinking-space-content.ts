@@ -1,29 +1,40 @@
-import { access, readdir, readFile } from 'node:fs/promises';
-import path from 'node:path';
-import type { Book, DocumentEntry, DocumentProperty, LinkItem } from './thinking-space';
+import { access, readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+import type {
+  Book,
+  DocumentEntry,
+  DocumentProperty,
+  LinkItem,
+} from "./thinking-space";
 // These two are written with ".ts" so that scripts/check-content.mjs can load this file with plain Node.
-import { parseFrontmatter } from './thinking-space-frontmatter.ts';
-import { isShelfProperty, shelfBook } from './thinking-space-shelf.ts';
+import { parseFrontmatter } from "./thinking-space-frontmatter.ts";
+import { isShelfProperty, shelfBook } from "./thinking-space-shelf.ts";
 
-const contentRoot = path.join(process.cwd(), 'content/thinking-space');
+const contentRoot = path.join(process.cwd(), "content/thinking-space");
 
 function textProperty(properties: DocumentProperty[], name: string) {
-  const value = properties.find(property => property.name === name)?.value;
-  return typeof value === 'string' ? value : undefined;
+  const value = properties.find((property) => property.name === name)?.value;
+  return typeof value === "string" ? value : undefined;
 }
 
 // A property written as one value or as a list reads the same way.
 function listProperty(properties: DocumentProperty[], name: string) {
-  const value = properties.find(property => property.name === name)?.value;
+  const value = properties.find((property) => property.name === name)?.value;
   if (value === undefined) return [];
   return (Array.isArray(value) ? value : [value]).map(String);
 }
 
 function withoutHeader(properties: DocumentProperty[]) {
-  return properties.filter(property => !['title', 'subtitle'].includes(property.name));
+  return properties.filter(
+    (property) => !["title", "subtitle"].includes(property.name),
+  );
 }
 
-function requireText(properties: DocumentProperty[], name: string, file: string) {
+function requireText(
+  properties: DocumentProperty[],
+  name: string,
+  file: string,
+) {
   const value = textProperty(properties, name);
   if (value) return value;
   throw new Error(`${file} needs a ${name}.`);
@@ -32,78 +43,103 @@ function requireText(properties: DocumentProperty[], name: string, file: string)
 async function readDocument(folder: string, id: string) {
   const file = `${folder}/${id}.md`;
   try {
-    return parseFrontmatter(await readFile(path.join(contentRoot, file), 'utf8'));
+    return parseFrontmatter(
+      await readFile(path.join(contentRoot, file), "utf8"),
+    );
   } catch (error) {
-    throw new Error(`Could not read ${file}: ${error instanceof Error ? error.message : String(error)}`);
+    throw new Error(
+      `Could not read ${file}: ${error instanceof Error ? error.message : String(error)}`,
+    );
   }
 }
 
 async function markdownIds(folder: string) {
   const names = await readdir(path.join(contentRoot, folder));
-  return names.filter(name => name.endsWith('.md')).map(name => name.slice(0, -'.md'.length));
+  return names
+    .filter((name) => name.endsWith(".md"))
+    .map((name) => name.slice(0, -".md".length));
 }
 
 export async function loadNotes(): Promise<DocumentEntry[]> {
-  const ids = await markdownIds('notes');
-  const notes = await Promise.all(ids.map(async id => {
-    const { body, properties } = await readDocument('notes', id);
-    return {
-      id,
-      type: 'note' as const,
-      title: textProperty(properties, 'title') ?? id,
-      subtitle: textProperty(properties, 'subtitle') ?? '',
-      date: textProperty(properties, 'date'),
-      // The date appears in the list of notes, not on the note itself.
-      properties: withoutHeader(properties).filter(property => property.name !== 'date'),
-      markdown: body,
-    };
-  }));
+  const ids = await markdownIds("notes");
+  const notes = await Promise.all(
+    ids.map(async (id) => {
+      const { body, properties } = await readDocument("notes", id);
+      return {
+        id,
+        type: "note" as const,
+        title: textProperty(properties, "title") ?? id,
+        subtitle: textProperty(properties, "subtitle") ?? "",
+        date: textProperty(properties, "date"),
+        // The date appears in the list of notes, not on the note itself.
+        properties: withoutHeader(properties).filter(
+          (property) => property.name !== "date",
+        ),
+        markdown: body,
+      };
+    }),
+  );
   return notes.sort((left, right) => left.title.localeCompare(right.title));
 }
 
 // A book is one file in books/ and one cover picture. The file holds the writing, and its properties
 // say how the book looks on the shelf. Books come back in shelf order.
-export async function loadBooks(): Promise<{ book: Book; entry: DocumentEntry }[]> {
-  const ids = await markdownIds('books');
-  const shelf = await Promise.all(ids.map(async id => {
-    const file = `books/${id}.md`;
-    const { body, properties } = await readDocument('books', id);
-    const book = shelfBook(id, properties, file);
-    await access(path.join(process.cwd(), 'public', book.cover.src)).catch(() => {
-      throw new Error(`${file} needs its cover picture at public${book.cover.src}.`);
-    });
-    return {
-      book,
-      entry: {
-        id,
-        type: 'book' as const,
-        title: book.title,
-        subtitle: textProperty(properties, 'subtitle') ?? '',
-        properties: withoutHeader(properties).filter(property => !isShelfProperty(property)),
-        markdown: body,
-      },
-    };
-  }));
+export async function loadBooks(): Promise<
+  { book: Book; entry: DocumentEntry }[]
+> {
+  const ids = await markdownIds("books");
+  const shelf = await Promise.all(
+    ids.map(async (id) => {
+      const file = `books/${id}.md`;
+      const { body, properties } = await readDocument("books", id);
+      const book = shelfBook(id, properties, file);
+      await access(path.join(process.cwd(), "public", book.cover.src)).catch(
+        () => {
+          throw new Error(
+            `${file} needs its cover picture at public${book.cover.src}.`,
+          );
+        },
+      );
+      return {
+        book,
+        entry: {
+          id,
+          type: "book" as const,
+          title: book.title,
+          subtitle: textProperty(properties, "subtitle") ?? "",
+          properties: withoutHeader(properties).filter(
+            (property) => !isShelfProperty(property),
+          ),
+          markdown: body,
+        },
+      };
+    }),
+  );
   shelf.sort((left, right) => left.book.number - right.book.number);
   // Two books in one place would also print the same number on their spines.
   shelf.forEach(({ book }, index) => {
     const previous = shelf[index - 1]?.book;
-    if (previous?.number === book.number) throw new Error(`books/${previous.id}.md and books/${book.id}.md have the same shelf-order.`);
+    if (previous?.number === book.number)
+      throw new Error(
+        `books/${previous.id}.md and books/${book.id}.md have the same shelf-order.`,
+      );
   });
   return shelf;
 }
 
 export async function loadLinks(): Promise<LinkItem[]> {
-  const ids = await markdownIds('links');
-  const links = await Promise.all(ids.map(async id => {
-    const file = `links/${id}.md`;
-    const { properties } = await readDocument('links', id);
-    return {
-      title: requireText(properties, 'title', file),
-      date: requireText(properties, 'date', file),
-      href: requireText(properties, 'href', file),
-      tags: listProperty(properties, 'tags'),
-    };
-  }));
+  const ids = await markdownIds("links");
+  const links = await Promise.all(
+    ids.map(async (id) => {
+      const file = `links/${id}.md`;
+      const { properties } = await readDocument("links", id);
+      return {
+        title: requireText(properties, "title", file),
+        date: requireText(properties, "date", file),
+        href: requireText(properties, "href", file),
+        tags: listProperty(properties, "tags"),
+      };
+    }),
+  );
   return links.sort((left, right) => left.title.localeCompare(right.title));
 }

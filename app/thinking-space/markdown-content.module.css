@@ -29,7 +29,9 @@
   font-weight: 600;
 }
 
-.prose p { margin-bottom: 22px; }
+.prose p {
+  margin-bottom: 22px;
+}
 
 .prose blockquote {
   margin-block: 28px;
@@ -37,7 +39,9 @@
   padding: 3px 0 3px 20px;
 }
 
-.prose blockquote p { margin: 0; }
+.prose blockquote p {
+  margin: 0;
+}
 
 .prose a {
   text-decoration: underline;
@@ -45,16 +49,25 @@
   text-underline-offset: 2.5px;
 }
 
-.prose a:hover { text-decoration-color: var(--fg); }
+.prose a:hover {
+  text-decoration-color: var(--fg);
+}
 
 .prose :is(ul, ol) {
   margin: 16px 0 25px;
   padding-left: 22px;
 }
 
-.prose ul { list-style-type: disc; }
-.prose ol { list-style-type: decimal; }
-.prose li { margin-block: 8px; padding-left: 5px; }
+.prose ul {
+  list-style-type: disc;
+}
+.prose ol {
+  list-style-type: decimal;
+}
+.prose li {
+  margin-block: 8px;
+  padding-left: 5px;
+}
 
 .prose hr {
   margin-block: 34px;
@@ -86,7 +99,9 @@
 }
 
 /* The first column lines up with the text above and below the table. */
-.prose :is(th, td):first-child { padding-left: 0; }
+.prose :is(th, td):first-child {
+  padding-left: 0;
+}
 
 /* Lists in a cell stay tight so their first line sits level with the neighboring cells. */
 .prose td ul {
@@ -94,8 +109,13 @@
   padding-left: 18px;
 }
 
-.prose td li { margin-block: 0; padding-left: 2px; }
-.prose td li + li { margin-top: 4px; }
+.prose td li {
+  margin-block: 0;
+  padding-left: 2px;
+}
+.prose td li + li {
+  margin-top: 4px;
+}
 
 .prose th {
   position: sticky;
@@ -129,4 +149,6 @@
   font-size: 14px;
 }
 
-.prose > :first-child { margin-top: 0; }
+.prose > :first-child {
+  margin-top: 0;
+}

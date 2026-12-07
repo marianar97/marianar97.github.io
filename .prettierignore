@@ -1,0 +1,2 @@
+# Markdown is left as it was written: the notes come from Obsidian, and markdownlint only looks for mistakes.
+*.md

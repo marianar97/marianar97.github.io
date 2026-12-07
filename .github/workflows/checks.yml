@@ -15,6 +15,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # Lint, the type check, the tests, the content check, and markdownlint: the same command the
-      # pre-commit hook runs.
+      # Lint, formatting, the type check, the tests, the content check, and markdownlint: the same
+      # command the pre-commit hook runs.
       - run: npm run check

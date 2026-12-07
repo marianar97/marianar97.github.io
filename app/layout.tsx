@@ -47,7 +47,10 @@ export default function RootLayout({
             `,
           }}
         />
-        <script defer src="https://plausible.io/js/pa-w7P6iYdLy1hYKaCdN7Tk5.js" />
+        <script
+          defer
+          src="https://plausible.io/js/pa-w7P6iYdLy1hYKaCdN7Tk5.js"
+        />
       </head>
       <body>
         <div className="min-h-screen">

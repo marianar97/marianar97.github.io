@@ -8,10 +8,12 @@
     "build": "next build",
     "lint": "eslint",
     "lint:md": "markdownlint-cli2",
+    "format": "prettier --write .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/",
     "check:content": "node scripts/check-content.mjs",
-    "check": "npm run lint && npm run typecheck && npm test && npm run check:content && npm run lint:md",
+    "check:format": "prettier --check .",
+    "check": "npm run lint && npm run check:format && npm run typecheck && npm test && npm run check:content && npm run lint:md",
     "prepare": "husky || true"
   },
   "engines": {
@@ -39,6 +41,7 @@
     "eslint-config-next": "16.5.0",
     "husky": "^9.1.7",
     "markdownlint-cli2": "^0.24.2",
+    "prettier": "3.10.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^5"
   }

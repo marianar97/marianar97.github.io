@@ -9,13 +9,19 @@ export const dynamic = "force-static";
 // as long as its date is a full YYYY-MM-DD, the only kind a sitemap accepts here.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [notes, books] = await Promise.all([loadNotes(), loadBooks()]);
-  const written = (date = "") => (/^\d{4}-\d{2}-\d{2}$/.test(date) ? date : undefined);
+  const written = (date = "") =>
+    /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : undefined;
   return [
     { url: site.url },
     { url: `${site.url}/thinking-space` },
     { url: `${site.url}/thinking-space/notes` },
     { url: `${site.url}/thinking-space/links` },
-    ...notes.map(note => ({ url: `${site.url}/thinking-space/notes/${note.id}`, lastModified: written(note.date) })),
-    ...books.map(({ book }) => ({ url: `${site.url}/thinking-space/books/${book.id}` })),
+    ...notes.map((note) => ({
+      url: `${site.url}/thinking-space/notes/${note.id}`,
+      lastModified: written(note.date),
+    })),
+    ...books.map(({ book }) => ({
+      url: `${site.url}/thinking-space/books/${book.id}`,
+    })),
   ];
 }

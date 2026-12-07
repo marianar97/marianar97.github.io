@@ -1,14 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { createPortal } from "react-dom";
 import { FaSpotify } from "react-icons/fa";
 import { portraitPlaylistUrl } from "@/lib/portrait-music";
 import { SPOTIFY_IFRAME_API_URL, usePortraitAudio } from "./use-portrait-audio";
 import PortraitPlayer from "./portrait-player";
 
-const description = "Illustrated Medellín skyline surrounded by green hills, tropical leaves, and white flowers.";
+const description =
+  "Illustrated Medellín skyline surrounded by green hills, tropical leaves, and white flowers.";
 
 const animationQuery = "(min-width: 768px)";
 
@@ -40,7 +48,10 @@ export default function Portrait() {
     const { width, height } = tooltip.getBoundingClientRect();
     const margin = 8;
     const offset = 12;
-    const left = Math.max(margin, Math.min(anchor.x - width / 2, window.innerWidth - width - margin));
+    const left = Math.max(
+      margin,
+      Math.min(anchor.x - width / 2, window.innerWidth - width - margin),
+    );
     const above = anchor.y - height - offset >= margin;
     const top = above ? anchor.y - height - offset : anchor.y + offset;
     tooltip.style.left = `${left}px`;
@@ -49,9 +60,12 @@ export default function Portrait() {
   }, [anchor, tooltipVisible]);
   const tooltipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => () => {
-    if (tooltipTimer.current !== null) clearTimeout(tooltipTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (tooltipTimer.current !== null) clearTimeout(tooltipTimer.current);
+    },
+    [],
+  );
 
   function showTooltip() {
     if (tooltipTimer.current !== null) clearTimeout(tooltipTimer.current);
@@ -121,83 +135,110 @@ export default function Portrait() {
       }}
       onBlur={(event) => {
         hideTooltip();
-        if (!event.currentTarget.contains(event.relatedTarget) && !playerControlsUsed.current) pauseMusic();
+        if (
+          !event.currentTarget.contains(event.relatedTarget) &&
+          !playerControlsUsed.current
+        )
+          pauseMusic();
       }}
-      onKeyDown={(event) => { if (event.key === "Escape") hideTooltip(); }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") hideTooltip();
+      }}
     >
       {/* React puts this in the initial document head, before hydration starts. */}
-      <link rel="preload" as="script" href={SPOTIFY_IFRAME_API_URL} media={animationQuery} />
+      <link
+        rel="preload"
+        as="script"
+        href={SPOTIFY_IFRAME_API_URL}
+        media={animationQuery}
+      />
       <div className="portrait-artwork">
-      {unavailable || !animationEnabled ? (
-        <Image src="/images/medellin-poster-video.png" alt={description} aria-describedby={tooltipVisible ? tooltipId : undefined} width={544} height={720} unoptimized className="portrait-media" />
-      ) : (
-        <video
-          className="portrait-media"
-          width={544}
-          height={720}
-          poster="/images/medellin-poster-video.png"
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-label={`${description} Play or pause music.`}
-          role="button"
-          aria-pressed={musicPlaying}
-          aria-describedby={tooltipVisible ? tooltipId : undefined}
-          tabIndex={0}
-          onMouseEnter={(event) => {
-            play(event.currentTarget);
-            if (!playerControlsUsed.current) startMusic();
-          }}
-          onMouseLeave={(event) => {
-            event.currentTarget.pause();
-          }}
-          onFocus={(event) => {
-            play(event.currentTarget);
-            if (!playerControlsUsed.current && event.currentTarget.matches(":focus-visible")) startMusic();
-          }}
-          onBlur={(event) => {
-            event.currentTarget.pause();
-          }}
-          onClick={toggleMusic}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              if (!event.repeat) toggleMusic();
-            }
-          }}
-          onError={() => setUnavailable(true)}
-        >
-          <source src="/images/medellin-portrait.mp4" type="video/mp4" />
-        </video>
-      )}
-      {animationEnabled && !unavailable && (
-        <div className="portrait-player-overlay" onPointerEnter={hideTooltip} onFocus={hideTooltip}>
-          <PortraitPlayer
-            ready={musicReady}
-            playing={musicPlaying}
-            starting={musicStarting}
-            stalled={musicStalled}
-            unavailable={musicUnavailable}
-            position={musicPosition}
-            duration={musicDuration}
-            track={musicTrack}
-            canSkip={canSkipMusic}
-            onToggle={() => {
-              playerControlsUsed.current = true;
-              toggleMusic();
-            }}
-            onPrevious={() => {
-              playerControlsUsed.current = true;
-              previousMusic();
-            }}
-            onNext={() => {
-              playerControlsUsed.current = true;
-              nextMusic();
-            }}
+        {unavailable || !animationEnabled ? (
+          <Image
+            src="/images/medellin-poster-video.png"
+            alt={description}
+            aria-describedby={tooltipVisible ? tooltipId : undefined}
+            width={544}
+            height={720}
+            unoptimized
+            className="portrait-media"
           />
-        </div>
-      )}
+        ) : (
+          <video
+            className="portrait-media"
+            width={544}
+            height={720}
+            poster="/images/medellin-poster-video.png"
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={`${description} Play or pause music.`}
+            role="button"
+            aria-pressed={musicPlaying}
+            aria-describedby={tooltipVisible ? tooltipId : undefined}
+            tabIndex={0}
+            onMouseEnter={(event) => {
+              play(event.currentTarget);
+              if (!playerControlsUsed.current) startMusic();
+            }}
+            onMouseLeave={(event) => {
+              event.currentTarget.pause();
+            }}
+            onFocus={(event) => {
+              play(event.currentTarget);
+              if (
+                !playerControlsUsed.current &&
+                event.currentTarget.matches(":focus-visible")
+              )
+                startMusic();
+            }}
+            onBlur={(event) => {
+              event.currentTarget.pause();
+            }}
+            onClick={toggleMusic}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                if (!event.repeat) toggleMusic();
+              }
+            }}
+            onError={() => setUnavailable(true)}
+          >
+            <source src="/images/medellin-portrait.mp4" type="video/mp4" />
+          </video>
+        )}
+        {animationEnabled && !unavailable && (
+          <div
+            className="portrait-player-overlay"
+            onPointerEnter={hideTooltip}
+            onFocus={hideTooltip}
+          >
+            <PortraitPlayer
+              ready={musicReady}
+              playing={musicPlaying}
+              starting={musicStarting}
+              stalled={musicStalled}
+              unavailable={musicUnavailable}
+              position={musicPosition}
+              duration={musicDuration}
+              track={musicTrack}
+              canSkip={canSkipMusic}
+              onToggle={() => {
+                playerControlsUsed.current = true;
+                toggleMusic();
+              }}
+              onPrevious={() => {
+                playerControlsUsed.current = true;
+                previousMusic();
+              }}
+              onNext={() => {
+                playerControlsUsed.current = true;
+                nextMusic();
+              }}
+            />
+          </div>
+        )}
       </div>
       <a
         className="portrait-spotify-link social-icon"
@@ -212,15 +253,26 @@ export default function Portrait() {
         <FaSpotify size={20} aria-hidden="true" />
       </a>
       {animationEnabled && !unavailable && (
-        <div ref={musicHostRef} className="portrait-audio" aria-hidden="true" inert />
+        <div
+          ref={musicHostRef}
+          className="portrait-audio"
+          aria-hidden="true"
+          inert
+        />
       )}
-      {tooltipVisible && createPortal(
-        <span ref={tooltipRef} id={tooltipId} role="tooltip" className="portrait-tooltip">
-          Medellin, Colombia
-          {musicUnavailable && " · Music unavailable"}
-        </span>,
-        document.body,
-      )}
+      {tooltipVisible &&
+        createPortal(
+          <span
+            ref={tooltipRef}
+            id={tooltipId}
+            role="tooltip"
+            className="portrait-tooltip"
+          >
+            Medellin, Colombia
+            {musicUnavailable && " · Music unavailable"}
+          </span>,
+          document.body,
+        )}
     </figure>
   );
 }
