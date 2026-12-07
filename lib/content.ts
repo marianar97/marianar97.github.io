@@ -18,7 +18,6 @@ export const site = {
     type: "image/jpeg",
     alt: "Illustrated Medellín skyline surrounded by green hills and tropical leaves.",
   },
-  spotifyPlaylistUrl: "https://open.spotify.com/playlist/1C71rB32iP5hL6anUEoi3D",
   socials: [
     { label: "GitHub", href: "https://github.com/marianar97" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/marianaramirezd/" },
