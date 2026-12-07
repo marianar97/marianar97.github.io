@@ -13,6 +13,27 @@ book has its own page, such as `/thinking-space/notes/mental-models`.
   `app/globals.css` for color tokens, hover states, and the two-column grid.
 - **TypeScript**, strict mode.
 
+## Working with AI
+
+I build this site with [Claude Code](https://claude.com/claude-code). The repo
+is set up so that an agent starts every session with the same instructions, and
+so that its work is checked whether or not it remembers to check:
+
+- **`AGENTS.md`** is what a coding agent reads when a session starts: the
+  commands, the rules a static export puts on a page, how to add a note, a
+  link, or a book, and the conventions the code follows. Next.js writes the
+  last two sections itself, to point agents at the documentation that ships
+  with the installed version and at its upgrade reminders.
+- **Two Claude Code hooks**, set in `.claude/settings.json` with their scripts
+  in `.claude/hooks/`. After each edit, the edited file is checked (ESLint for
+  code, the content check and markdownlint for Markdown) and any problem is
+  handed back to the agent. Before the agent ends its turn, the type check, the
+  tests, and the content check run if code or content has changed.
+- **`npm run check`** runs before every commit (`.husky/pre-commit`) and on
+  every pull request (`.github/workflows/checks.yml`): lint, type check, tests,
+  content check, and markdownlint.
+- A commit written with an agent says so in a `Co-Authored-By` line.
+
 ## Develop
 
 ```bash
@@ -32,6 +53,3 @@ To preview the exported site exactly as it deploys:
 ```bash
 npm run build && (cd out && python3 -m http.server 3000)
 ```
-
-Every commit and every pull request runs `npm run check`. `AGENTS.md` explains how to add a note, a
-link, or a book, and the conventions the code follows.
