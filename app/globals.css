@@ -74,14 +74,6 @@ a.bio-link:hover {
   color: var(--fg);
 }
 
-.link-row {
-  transition: opacity 0.15s ease;
-}
-
-.link-row:hover {
-  opacity: 0.6;
-}
-
 @keyframes enter {
   0% {
     opacity: 0;
@@ -107,13 +99,6 @@ a.bio-link:hover {
 
 .d3 {
   animation-delay: 0.12s;
-}
-
-/* Widen only the homepage; the links page keeps its existing reading width. */
-.site-shell:has(.home-layout) {
-  width: 100%;
-  max-width: 1600px;
-  padding-inline: clamp(24px, 5vw, 72px);
 }
 
 .home-layout {
