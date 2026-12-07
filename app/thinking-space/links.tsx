@@ -57,9 +57,10 @@ function TagMenu({ filters, active }: { filters: Tag[]; active?: Tag }) {
     };
   }, [open]);
 
-  // The button is sized like the search field, so the words of both sit on one line.
+  // The button is sized like the search field, so the words of both sit on one line. On a small screen
+  // the field's text is larger, so the button's line grows with it and its smaller words sit 1px lower.
   return <span ref={root} className="shrink-0">
-    <button type="button" className="flex cursor-pointer items-center gap-[6px] pt-[8px] pb-[12px] text-[13px] leading-[21px] text-(--fg-2) transition-colors duration-150 hover:text-(--fg) focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-(--fg) aria-expanded:text-(--fg)" aria-expanded={open} aria-label="Filter by tag" onClick={() => setOpen(!open)}>
+    <button type="button" className="flex cursor-pointer items-center gap-[6px] pt-[8px] pb-[12px] text-[13px] leading-[21px] max-[600px]:pt-[9px] max-[600px]:pb-[11px] max-[600px]:leading-[24px] text-(--fg-2) transition-colors duration-150 hover:text-(--fg) focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-(--fg) aria-expanded:text-(--fg)" aria-expanded={open} aria-label="Filter by tag" onClick={() => setOpen(!open)}>
       <span className={active && 'text-(--fg)'}>{active?.name ?? 'Filter'}</span>
       <svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3.75 5 6.75 8 3.75" /></svg>
     </button>
@@ -81,10 +82,11 @@ export default function Links({ links }: { links: LinkItem[] }) {
     (!active || link.tags.includes(active.name))
     && [link.title, new URL(link.href).hostname, ...link.tags].join(' ').toLowerCase().includes(query.toLowerCase()));
 
+  // The search text is 16px on a small screen: iPhone Safari zooms the page when a field with smaller text is tapped.
   return <section className="max-w-[680px]" aria-label="Saved links">
     <div className="relative mb-[15px] flex items-center gap-[14px] border-b border-[#eee] transition-colors duration-150 has-[input:focus]:border-(--fg-2)">
       <label className="sr-only" htmlFor="link-search">Search links</label>
-      <input className="min-w-0 flex-1 rounded-none border-0 bg-transparent pt-[8px] pb-[12px] text-[14px] outline-hidden placeholder:text-(--fg-2)" id="link-search" type="search" placeholder="Find a link…" value={query} onChange={event => setQuery(event.target.value)} />
+      <input className="min-w-0 flex-1 rounded-none border-0 bg-transparent pt-[8px] pb-[12px] text-[14px] max-[600px]:text-[16px] outline-hidden placeholder:text-(--fg-2)" id="link-search" type="search" placeholder="Find a link…" value={query} onChange={event => setQuery(event.target.value)} />
       {tags.length > 0 && <TagMenu filters={[{ name: 'All', slug: '', count: links.length }, ...tags]} active={active} />}
     </div>
     <div>{shown.map(link => <a key={link.href} className="flex items-center justify-between gap-[20px] border-b border-[#eee] py-[21px] transition-opacity duration-150 first:pt-[5px] hover:opacity-60" href={link.href} target="_blank" rel="noopener noreferrer" aria-label={[link.title, ...link.tags, 'opens in a new tab'].join(' — ')}>

@@ -1,7 +1,8 @@
-import { readdir, readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { books, type DocumentEntry, type DocumentProperty, type LinkItem } from './thinking-space';
+import type { Book, DocumentEntry, DocumentProperty, LinkItem } from './thinking-space';
 import { parseFrontmatter } from './thinking-space-frontmatter';
+import { isShelfProperty, shelfBook } from './thinking-space-shelf';
 
 const contentRoot = path.join(process.cwd(), 'content/thinking-space');
 
@@ -59,18 +60,36 @@ export async function loadNotes(): Promise<DocumentEntry[]> {
   return notes.sort((left, right) => left.title.localeCompare(right.title));
 }
 
-export async function loadBooks(): Promise<DocumentEntry[]> {
-  return Promise.all(books.map(async book => {
-    const { body, properties } = await readDocument('books', book.id);
+// A book is one file in books/ and one cover picture. The file holds the writing, and its properties
+// say how the book looks on the shelf. Books come back in shelf order.
+export async function loadBooks(): Promise<{ book: Book; entry: DocumentEntry }[]> {
+  const ids = await markdownIds('books');
+  const shelf = await Promise.all(ids.map(async id => {
+    const file = `books/${id}.md`;
+    const { body, properties } = await readDocument('books', id);
+    const book = shelfBook(id, properties, file);
+    await access(path.join(process.cwd(), 'public', book.cover.src)).catch(() => {
+      throw new Error(`${file} needs its cover picture at public${book.cover.src}.`);
+    });
     return {
-      id: book.id,
-      type: 'book' as const,
-      title: textProperty(properties, 'title') ?? book.title,
-      subtitle: textProperty(properties, 'subtitle') ?? '',
-      properties: withoutHeader(properties),
-      markdown: body,
+      book,
+      entry: {
+        id,
+        type: 'book' as const,
+        title: book.title,
+        subtitle: textProperty(properties, 'subtitle') ?? '',
+        properties: withoutHeader(properties).filter(property => !isShelfProperty(property)),
+        markdown: body,
+      },
     };
   }));
+  shelf.sort((left, right) => left.book.number - right.book.number);
+  // Two books in one place would also print the same number on their spines.
+  shelf.forEach(({ book }, index) => {
+    const previous = shelf[index - 1]?.book;
+    if (previous?.number === book.number) throw new Error(`books/${previous.id}.md and books/${book.id}.md have the same shelf-order.`);
+  });
+  return shelf;
 }
 
 export async function loadLinks(): Promise<LinkItem[]> {

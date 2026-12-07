@@ -42,3 +42,6 @@ yarn-error.log*
 next-env.d.ts
 
 docs/
+
+# working copies made by Claude Code agents
+.claude/worktrees/

@@ -13,6 +13,16 @@ famous-figures:
   - Elon Musk
   - Sam Altman
   - Mark Zuckerburg
+shelf-order: 2
+shelf-color: "#18234d"
+shelf-foil: "#f3eee4"
+shelf-lean: -0.5
+shelf-thought: Demis Hassabis, DeepMind, and the Quest for Superintelligence
+shelf-motif: infinity
+shelf-cover-width: 298
+shelf-cover-height: 450
+shelf-cover-source: https://www.penguinrandomhouse.com/books/752231/the-infinity-machine-by-sebastian-mallaby/
+shelf-cover-isbn: "9780593831847"
 ---
 
 This book follows the life of Demis Hassabis, the founder of DeepMind, from his upbringing in London and studies at Cambridge to the founding of DeepMind, his move into Silicon Valley, meetings with prominent figures such as Elon Musk and Mark Zuckerberg, and the company’s eventual acquisition by Google.

@@ -9,16 +9,19 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: site.name,
   description: site.description,
   openGraph: {
     title: site.name,
     siteName: site.name,
     type: "website",
+    images: [site.preview],
   },
   twitter: {
     card: "summary",
     title: site.name,
+    images: [site.preview],
   },
 };
 

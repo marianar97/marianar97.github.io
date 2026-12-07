@@ -22,7 +22,7 @@ async function loadNote(id: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const note = await loadNote((await params).id);
-  return pageMetadata(note.title, note.subtitle || excerpt(note.markdown));
+  return pageMetadata(`/thinking-space/notes/${note.id}`, note.title, note.subtitle || excerpt(note.markdown));
 }
 
 export default async function NotePage({ params }: Props) {

@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import Portrait from "./portrait";
@@ -13,6 +14,13 @@ const icons: Record<SocialLabel, IconType> = {
   LinkedIn: FaLinkedin,
   X: FaXTwitter,
   Email: FaEnvelope,
+};
+
+// The home page's own address. It is set here, not in the layout, so no other page inherits it.
+// A page's link preview replaces the layout's as a whole, so the rest of it is repeated.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { title: site.name, siteName: site.name, type: "website", url: "/", images: [site.preview] },
 };
 
 export default async function Home() {
