@@ -2,15 +2,15 @@
   "name": "personal-website",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
     "lint": "eslint",
     "lint:md": "markdownlint-cli2",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/",
-    "check:content": "node --no-warnings scripts/check-content.mjs",
+    "check:content": "node scripts/check-content.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run check:content && npm run lint:md",
     "prepare": "husky || true"
   },
@@ -32,7 +32,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/hast": "^3.0.5",
-    "@types/node": "^20",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",

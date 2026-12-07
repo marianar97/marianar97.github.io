@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { FaSpotify } from "react-icons/fa";
-import { site } from "@/lib/content";
+import { portraitPlaylistUrl } from "@/lib/portrait-music";
 import { SPOTIFY_IFRAME_API_URL, usePortraitAudio } from "./use-portrait-audio";
 import PortraitPlayer from "./portrait-player";
 
@@ -201,7 +201,7 @@ export default function Portrait() {
       </div>
       <a
         className="portrait-spotify-link social-icon"
-        href={site.spotifyPlaylistUrl}
+        href={portraitPlaylistUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Open Spotify playlist (opens in a new tab)"

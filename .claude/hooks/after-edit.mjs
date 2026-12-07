@@ -28,7 +28,7 @@ if (/\.(ts|tsx|js|mjs)$/.test(relative)) {
 }
 if (relative.endsWith(".md")) {
   // A note, book, or link: the same property checks the build makes.
-  if (relative.startsWith("content/")) check("The content check failed:", process.execPath, ["--no-warnings", "scripts/check-content.mjs"]);
+  if (relative.startsWith("content/")) check("The content check failed:", process.execPath, ["scripts/check-content.mjs"]);
   if (existsSync(bin("markdownlint-cli2"))) check(`markdownlint found problems in ${relative}:`, bin("markdownlint-cli2"), ["--no-globs", relative]);
 }
 
