@@ -7,7 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test tests/"
+    "lint:md": "markdownlint-cli2",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test tests/",
+    "check:content": "node --no-warnings scripts/check-content.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run check:content && npm run lint:md",
+    "prepare": "husky || true"
   },
   "engines": {
     "node": ">=26"
@@ -32,6 +37,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.5.0",
+    "husky": "^9.1.7",
+    "markdownlint-cli2": "^0.24.2",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

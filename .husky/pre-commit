@@ -1,0 +1,4 @@
+# Runs before every commit. It is skipped until `npm install` has run, so a fresh working copy
+# can still commit. `git commit --no-verify` skips it once.
+[ -x node_modules/.bin/eslint ] || exit 0
+npm run check

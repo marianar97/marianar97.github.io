@@ -1,0 +1,22 @@
+{
+  // A short list of checks for real mistakes. Style is left alone, so writing imported from
+  // Obsidian is never asked to change its tables, emphasis, or line breaks.
+  "config": {
+    "default": false,
+    // Heading levels go down one step at a time, so the table of contents nests correctly.
+    "heading-increment": { "front_matter_title": "" },
+    // Two headings with the same words under one parent get near-identical #addresses.
+    "no-duplicate-heading": { "siblings_only": true },
+    // A note has one "# Title". The title property does not count as one.
+    "single-title": { "front_matter_title": "" },
+    // A "#heading" link points at a heading that exists.
+    "link-fragments": true,
+    "no-empty-links": true,
+    "no-reversed-links": true,
+    "no-alt-text": true,
+    // Every row of a table has as many cells as its header.
+    "table-column-count": true
+  },
+  "globs": ["content/**/*.md", "*.md"],
+  "ignores": ["node_modules", ".next", "out", ".claude/worktrees"]
+}
