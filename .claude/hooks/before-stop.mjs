@@ -46,8 +46,8 @@ function check(label, command, args) {
 // Route types are regenerated first, so a page that was renamed or removed is not reported as missing.
 spawnSync(bin("next"), ["typegen"], { cwd: root });
 check("The type check failed:", bin("tsc"), ["--noEmit"]);
-check("Tests failed:", process.execPath, ["--no-warnings", "--test", "tests/"]);
-check("The content check failed:", process.execPath, ["--no-warnings", "scripts/check-content.mjs"]);
+check("Tests failed:", process.execPath, ["--test", "tests/"]);
+check("The content check failed:", process.execPath, ["scripts/check-content.mjs"]);
 
 if (!problems.length) {
   writeFileSync(passed, fingerprint);
