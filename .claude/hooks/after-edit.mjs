@@ -1,5 +1,5 @@
-// Runs after Claude edits or writes a file, and checks only that file: ESLint for code, the content
-// check and markdownlint for writing. Each takes a second or two.
+// Runs after Claude edits or writes a file, and looks only at that file: ESLint and then Prettier for
+// code, the content check and markdownlint for writing. Each takes a second or two.
 // A problem is printed and the script exits with 2, which hands the message back to Claude.
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -35,6 +35,14 @@ function check(label, command, args) {
 if (/\.(ts|tsx|js|mjs)$/.test(relative)) {
   check(`ESLint found problems in ${relative}:`, bin("eslint"), [
     "--fix",
+    relative,
+  ]);
+}
+// Prettier formats the file in place. It skips Markdown and any kind of file it does not know.
+if (existsSync(bin("prettier"))) {
+  check(`Prettier could not format ${relative}:`, bin("prettier"), [
+    "--write",
+    "--ignore-unknown",
     relative,
   ]);
 }

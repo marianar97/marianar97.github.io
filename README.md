@@ -26,12 +26,13 @@ so that its work is checked whether or not it remembers to check:
   with the installed version and at its upgrade reminders.
 - **Two Claude Code hooks**, set in `.claude/settings.json` with their scripts
   in `.claude/hooks/`. After each edit, the edited file is checked (ESLint for
-  code, the content check and markdownlint for Markdown) and any problem is
-  handed back to the agent. Before the agent ends its turn, the type check, the
-  tests, and the content check run if code or content has changed.
+  code, the content check and markdownlint for Markdown) and formatted with
+  Prettier, and any problem is handed back to the agent. Before the agent ends
+  its turn, the type check, the tests, and the content check run if code or
+  content has changed.
 - **`npm run check`** runs before every commit (`.husky/pre-commit`) and on
-  every pull request (`.github/workflows/checks.yml`): lint, type check, tests,
-  content check, and markdownlint.
+  every pull request (`.github/workflows/checks.yml`): lint, formatting, type
+  check, tests, content check, and markdownlint.
 - A commit written with an agent says so in a `Co-Authored-By` line.
 
 ## Develop
@@ -45,7 +46,8 @@ npm run dev     # http://localhost:3000
 
 ```bash
 npm run build   # static export to out/
-npm run check   # lint, type check, tests, content check, markdownlint
+npm run format  # Prettier, on everything but Markdown
+npm run check   # lint, formatting, type check, tests, content check, markdownlint
 ```
 
 To preview the exported site exactly as it deploys:

@@ -7,8 +7,10 @@ portrait) and the thinking space (a bookshelf, notes, and links).
 
 ```bash
 npm run dev             # http://localhost:3000
+npm run format          # prettier --write: formats the code, and leaves Markdown alone
 npm run check           # everything below except the build; about five seconds
 npm run lint            # eslint
+npm run check:format    # prettier --check
 npm run typecheck       # regenerates route types, then tsc --noEmit
 npm test                # node --test tests/
 npm run check:content   # reads every note, book, and link the way the build does
@@ -113,9 +115,9 @@ The `shelf-` properties are not shown on the page. A new back-cover drawing is a
 
 ## Code conventions
 
-- Match the file being edited and do not reformat what is not being changed. Thinking-space files use
-  single quotes and dense JSX with Tailwind arbitrary values (`text-[14px]`); long lines are normal
-  there. The home page and portrait files use double quotes and one prop per line.
+- Prettier formats the code with its default settings, and `npm run format` applies them, so there is
+  no style to match by hand. A long Tailwind class list stays on one line. Thinking-space files use
+  Tailwind arbitrary values (`text-[14px]`).
 - Colors come from `--fg`, `--fg-2`, `--fg-3`, and `--bg` in `app/globals.css`; hairlines are `#eee`.
 - Small screens are `max-[600px]:`; the narrower two-column layout is `max-[850px]:`.
 - Comments are short, in plain words, and say why.
@@ -128,14 +130,16 @@ workflow runs the same command on every pull request. `git commit --no-verify` s
 
 `.claude/settings.json` also gives Claude Code two hooks, whose scripts are in `.claude/hooks/`:
 
-- After a file is edited: ESLint (with its automatic fixes) on a code file; the content check and
-  markdownlint on a Markdown file. A problem is handed back to be fixed.
+- After a file is edited: ESLint (with its automatic fixes) on a code file, then Prettier on any file
+  it formats; the content check and markdownlint on a Markdown file. A problem is handed back to be
+  fixed.
 - Before a turn ends: the type check, the tests, and the content check, if code or content has changed
   since they last passed.
 
 markdownlint only looks for mistakes: a skipped heading level, a `#heading` link that points nowhere,
 an empty link, a picture without a description, a table row with the wrong number of cells. It does
-not format, so writing brought in from Obsidian is left as it is.
+not format, and `.prettierignore` keeps Prettier away from Markdown, so writing brought in from
+Obsidian is left as it is.
 
 ## Shipping a change
 
