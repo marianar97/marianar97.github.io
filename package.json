@@ -8,6 +8,7 @@
     "build": "next build",
     "lint": "eslint",
     "lint:md": "markdownlint-cli2",
+    "format": "prettier --write .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/",
     "check:content": "node scripts/check-content.mjs",
@@ -39,6 +40,7 @@
     "eslint-config-next": "16.5.0",
     "husky": "^9.1.7",
     "markdownlint-cli2": "^0.24.2",
+    "prettier": "3.10.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^5"
   }
