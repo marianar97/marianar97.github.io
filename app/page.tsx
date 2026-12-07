@@ -20,7 +20,13 @@ const icons: Record<SocialLabel, IconType> = {
 // A page's link preview replaces the layout's as a whole, so the rest of it is repeated.
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  openGraph: { title: site.name, siteName: site.name, type: "website", url: "/", images: [site.preview] },
+  openGraph: {
+    title: site.name,
+    siteName: site.name,
+    type: "website",
+    url: "/",
+    images: [site.preview],
+  },
 };
 
 export default async function Home() {

@@ -1,17 +1,35 @@
-'use client';
+"use client";
 
-import { useEffect, useRef } from 'react';
-import { coast, dragPose, frameSeconds, homePose, keyPose, returnHome, swayed, throwVelocity, type Pose } from '@/lib/book-motion';
-import type { Book as BookData } from '@/lib/thinking-space';
-import Book, { bookStyle } from './book';
-import styles from './book.module.css';
+import { useEffect, useRef } from "react";
+import {
+  coast,
+  dragPose,
+  frameSeconds,
+  homePose,
+  keyPose,
+  returnHome,
+  swayed,
+  throwVelocity,
+  type Pose,
+} from "@/lib/book-motion";
+import type { Book as BookData } from "@/lib/thinking-space";
+import Book, { bookStyle } from "./book";
+import styles from "./book.module.css";
 
 // A drag in progress: its pointer, where the pointer and the book were when it began, and where and
 // when the pointer last moved, which give the speed the book is let go at.
-type Drag = { id: number; startX: number; startY: number; pose: Pose; lastX: number; lastY: number; lastTime: number };
+type Drag = {
+  id: number;
+  startX: number;
+  startY: number;
+  pose: Pose;
+  lastX: number;
+  lastY: number;
+  lastTime: number;
+};
 
-const arrowKeys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
-const homeKeys = ['Home', 'Escape'];
+const arrowKeys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
+const homeKeys = ["Home", "Escape"];
 
 // Makes the book in `volume` turn inside `stage`, and returns the function that stops it.
 // The book sways slowly until it is first touched. It can be dragged and let go to coast, turned with
@@ -21,7 +39,7 @@ const homeKeys = ['Home', 'Escape'];
 function animateBook(stage: HTMLElement, volume: HTMLElement) {
   const controller = new AbortController();
   const options = { signal: controller.signal };
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   // The book's own pose, and the pose last drawn, which adds the sway to it.
   let pose = homePose();
@@ -39,7 +57,8 @@ function animateBook(stage: HTMLElement, volume: HTMLElement) {
   let stopped = false;
 
   function requestFrame() {
-    if (!frame && !stopped && !document.hidden) frame = requestAnimationFrame(draw);
+    if (!frame && !stopped && !document.hidden)
+      frame = requestAnimationFrame(draw);
   }
 
   function draw(now: number) {
@@ -74,77 +93,122 @@ function animateBook(stage: HTMLElement, volume: HTMLElement) {
   function endDrag(cancelled = false) {
     if (!drag) return;
     const { id, lastTime } = drag;
-    if (cancelled || performance.now() - lastTime > 100 || reducedMotion.matches) velocity = { x: 0, y: 0 };
+    if (
+      cancelled ||
+      performance.now() - lastTime > 100 ||
+      reducedMotion.matches
+    )
+      velocity = { x: 0, y: 0 };
     drag = null;
     stage.classList.remove(styles.dragging);
     if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id);
     requestFrame();
   }
 
-  stage.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || drag || !volume.contains(event.target as Node)) return;
-    hold();
-    drag = {
-      id: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      pose,
-      lastX: event.clientX,
-      lastY: event.clientY,
-      lastTime: performance.now(),
-    };
-    // The pointer stays with the book even when it leaves the stage.
-    stage.setPointerCapture(event.pointerId);
-    // A book taken with the pointer shows no focus outline. A key brings the outline back.
-    stage.classList.add(styles.dragging, styles.pointerFocused);
-    stage.focus({ preventScroll: true });
-    event.preventDefault();
-  }, options);
-  stage.addEventListener('pointermove', event => {
-    if (!drag || event.pointerId !== drag.id) return;
-    const now = performance.now();
-    const width = volume.offsetWidth;
-    pose = dragPose(drag.pose, event.clientX - drag.startX, event.clientY - drag.startY, width);
-    velocity = throwVelocity(event.clientX - drag.lastX, event.clientY - drag.lastY, width, (now - drag.lastTime) / 1000);
-    drag.lastX = event.clientX;
-    drag.lastY = event.clientY;
-    drag.lastTime = now;
-    requestFrame();
-  }, options);
-  stage.addEventListener('pointerup', event => {
-    if (event.pointerId === drag?.id) endDrag();
-  }, options);
-  stage.addEventListener('pointercancel', () => endDrag(true), options);
-  stage.addEventListener('lostpointercapture', () => endDrag(true), options);
-  stage.addEventListener('keydown', event => {
-    stage.classList.remove(styles.pointerFocused);
-    const goesHome = homeKeys.includes(event.key);
-    if (!goesHome && !arrowKeys.includes(event.key)) return;
-    event.preventDefault();
-    endDrag(true);
-    hold();
-    if (!goesHome) pose = keyPose(pose, event.key);
-    else if (reducedMotion.matches) pose = homePose();
-    else glide = { from: pose, start: performance.now() };
-    requestFrame();
-  }, options);
-  reducedMotion.addEventListener('change', () => {
-    hold();
-    requestFrame();
-  }, options);
-  document.addEventListener('visibilitychange', () => {
-    endDrag(true);
-    // The time spent hidden is not counted as a frame.
-    lastFrame = 0;
-    if (document.hidden) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    } else {
+  stage.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (
+        !event.isPrimary ||
+        event.button !== 0 ||
+        drag ||
+        !volume.contains(event.target as Node)
+      )
+        return;
+      hold();
+      drag = {
+        id: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        pose,
+        lastX: event.clientX,
+        lastY: event.clientY,
+        lastTime: performance.now(),
+      };
+      // The pointer stays with the book even when it leaves the stage.
+      stage.setPointerCapture(event.pointerId);
+      // A book taken with the pointer shows no focus outline. A key brings the outline back.
+      stage.classList.add(styles.dragging, styles.pointerFocused);
+      stage.focus({ preventScroll: true });
+      event.preventDefault();
+    },
+    options,
+  );
+  stage.addEventListener(
+    "pointermove",
+    (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const now = performance.now();
+      const width = volume.offsetWidth;
+      pose = dragPose(
+        drag.pose,
+        event.clientX - drag.startX,
+        event.clientY - drag.startY,
+        width,
+      );
+      velocity = throwVelocity(
+        event.clientX - drag.lastX,
+        event.clientY - drag.lastY,
+        width,
+        (now - drag.lastTime) / 1000,
+      );
+      drag.lastX = event.clientX;
+      drag.lastY = event.clientY;
+      drag.lastTime = now;
       requestFrame();
-    }
-  }, options);
+    },
+    options,
+  );
+  stage.addEventListener(
+    "pointerup",
+    (event) => {
+      if (event.pointerId === drag?.id) endDrag();
+    },
+    options,
+  );
+  stage.addEventListener("pointercancel", () => endDrag(true), options);
+  stage.addEventListener("lostpointercapture", () => endDrag(true), options);
+  stage.addEventListener(
+    "keydown",
+    (event) => {
+      stage.classList.remove(styles.pointerFocused);
+      const goesHome = homeKeys.includes(event.key);
+      if (!goesHome && !arrowKeys.includes(event.key)) return;
+      event.preventDefault();
+      endDrag(true);
+      hold();
+      if (!goesHome) pose = keyPose(pose, event.key);
+      else if (reducedMotion.matches) pose = homePose();
+      else glide = { from: pose, start: performance.now() };
+      requestFrame();
+    },
+    options,
+  );
+  reducedMotion.addEventListener(
+    "change",
+    () => {
+      hold();
+      requestFrame();
+    },
+    options,
+  );
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      endDrag(true);
+      // The time spent hidden is not counted as a frame.
+      lastFrame = 0;
+      if (document.hidden) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else {
+        requestFrame();
+      }
+    },
+    options,
+  );
   // Switching to another window in the middle of a drag lets go of the book.
-  window.addEventListener('blur', () => endDrag(true), options);
+  window.addEventListener("blur", () => endDrag(true), options);
   requestFrame();
 
   return () => {
@@ -160,13 +224,29 @@ export default function BookPreview({ book }: { book: BookData }) {
   const volumeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (stageRef.current && volumeRef.current) return animateBook(stageRef.current, volumeRef.current);
+    if (stageRef.current && volumeRef.current)
+      return animateBook(stageRef.current, volumeRef.current);
   }, []);
 
-  return <aside className="min-w-0" aria-label="Book preview">
-    <div ref={stageRef} className={`${styles.stage} focus:outline-none`} tabIndex={0} role="group" aria-label="3D book. Drag to rotate, or use arrow keys. Press Home to reset.">
-      <div className={styles.shadow} aria-hidden="true" />
-      <div ref={volumeRef} className={`${styles.volume} ${styles.interactiveVolume}`} style={bookStyle(book)} aria-hidden="true"><Book book={book} /></div>
-    </div>
-  </aside>;
+  return (
+    <aside className="min-w-0" aria-label="Book preview">
+      <div
+        ref={stageRef}
+        className={`${styles.stage} focus:outline-none`}
+        tabIndex={0}
+        role="group"
+        aria-label="3D book. Drag to rotate, or use arrow keys. Press Home to reset."
+      >
+        <div className={styles.shadow} aria-hidden="true" />
+        <div
+          ref={volumeRef}
+          className={`${styles.volume} ${styles.interactiveVolume}`}
+          style={bookStyle(book)}
+          aria-hidden="true"
+        >
+          <Book book={book} />
+        </div>
+      </div>
+    </aside>
+  );
 }

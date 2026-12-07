@@ -13,11 +13,17 @@ html {
 
 html,
 body {
-  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
+  font-family:
+    var(--font-sans),
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
     sans-serif;
   font-weight: 400;
   letter-spacing: -0.008em;
-  font-feature-settings: "kern" 1, "liga" 1;
+  font-feature-settings:
+    "kern" 1,
+    "liga" 1;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -109,12 +115,31 @@ a.bio-link:hover {
   gap: clamp(28px, 4vw, 64px);
 }
 
-.home-copy { min-width: 0; }
-.home-copy > div:first-child > div:first-child { flex-wrap: wrap; gap: 16px; }
-.home-copy > div:first-child > p { overflow-wrap: anywhere; }
-.home-portrait { position: relative; width: 100%; margin: 0; }
-.portrait-artwork { position: relative; }
-.portrait-media { display: block; width: 100%; height: auto; border-radius: 6px; cursor: pointer; }
+.home-copy {
+  min-width: 0;
+}
+.home-copy > div:first-child > div:first-child {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.home-copy > div:first-child > p {
+  overflow-wrap: anywhere;
+}
+.home-portrait {
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+.portrait-artwork {
+  position: relative;
+}
+.portrait-media {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  cursor: pointer;
+}
 
 .portrait-player-overlay {
   position: absolute;
@@ -125,7 +150,10 @@ a.bio-link:hover {
   visibility: hidden;
   pointer-events: none;
   transform: translate(-50%, 6px);
-  transition: opacity .18s ease, transform .18s ease, visibility .18s;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s;
 }
 
 .portrait-artwork:hover .portrait-player-overlay,
@@ -136,9 +164,14 @@ a.bio-link:hover {
   transform: translate(-50%, 0);
 }
 
-img.portrait-media { cursor: default; }
+img.portrait-media {
+  cursor: default;
+}
 
-.portrait-media:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.portrait-media:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
 
 .portrait-spotify-link {
   display: flex;
@@ -166,14 +199,28 @@ img.portrait-media { cursor: default; }
 }
 
 @media (max-width: 767px) {
-  .site-shell:has(.home-layout) { max-width: 608px; }
-  .home-layout { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .home-portrait { max-width: 400px; margin-inline: auto; animation: none; }
+  .site-shell:has(.home-layout) {
+    max-width: 608px;
+  }
+  .home-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .home-portrait {
+    max-width: 400px;
+    margin-inline: auto;
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-layout .anim { animation: none; }
-  .portrait-player-overlay { transition: none; transform: translateX(-50%); }
+  .home-layout .anim {
+    animation: none;
+  }
+  .portrait-player-overlay {
+    transition: none;
+    transform: translateX(-50%);
+  }
 }
 
 /* Portaled to the body so the portrait's entrance transform cannot offset it. */
