@@ -2,10 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
 import type { LinkItem } from '@/lib/thinking-space';
-
-type Tag = { name: string; slug: string; count: number };
-
-const tagSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+import { countTags, type Tag } from '@/lib/thinking-space-tags';
 
 // The chosen tag lives in the address as "/thinking-space/links#ai". A filtered list is the same
 // page showing fewer links, so choosing a tag keeps the search text and loads nothing.
@@ -23,14 +20,6 @@ function showAll(event: MouseEvent) {
   if (!window.location.hash) return;
   window.history.pushState(null, '', window.location.pathname);
   window.dispatchEvent(new HashChangeEvent('hashchange'));
-}
-
-// The tags in use, most used first.
-function countTags(links: LinkItem[]): Tag[] {
-  const counts = new Map<string, number>();
-  for (const link of links) for (const name of link.tags) counts.set(name, (counts.get(name) ?? 0) + 1);
-  return [...counts].map(([name, count]) => ({ name, slug: tagSlug(name), count }))
-    .sort((left, right) => right.count - left.count || left.name.localeCompare(right.name));
 }
 
 // The word at the right end of the search field. It opens a card of tags and becomes the chosen tag.

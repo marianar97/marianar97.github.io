@@ -1,11 +1,6 @@
+import { formatDate } from '@/lib/format-date';
 import type { DocumentProperty, PropertyScalar } from '@/lib/thinking-space';
 import styles from './thinking-space.module.css';
-
-// Shows a date written as YYYY-MM-DD like "Nov 27, 2026". Other text is returned as it is.
-export function formatDate(value: string) {
-  const date = new Date(`${value}T00:00:00Z`);
-  return Number.isNaN(date.valueOf()) ? value : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-}
 
 function Value({ value, label }: { value: PropertyScalar; label: string }) {
   if (typeof value === 'boolean') return <input className="h-[15px] w-[15px] align-middle accent-[var(--fg)]" type="checkbox" checked={value} disabled aria-label={label} />;
