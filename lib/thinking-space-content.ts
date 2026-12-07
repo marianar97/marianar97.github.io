@@ -1,8 +1,9 @@
 import { access, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Book, DocumentEntry, DocumentProperty, LinkItem } from './thinking-space';
-import { parseFrontmatter } from './thinking-space-frontmatter';
-import { isShelfProperty, shelfBook } from './thinking-space-shelf';
+// These two are written with ".ts" so that scripts/check-content.mjs can load this file with plain Node.
+import { parseFrontmatter } from './thinking-space-frontmatter.ts';
+import { isShelfProperty, shelfBook } from './thinking-space-shelf.ts';
 
 const contentRoot = path.join(process.cwd(), 'content/thinking-space');
 

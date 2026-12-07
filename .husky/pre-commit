@@ -1,0 +1,5 @@
+# Runs before every commit. It is skipped until `npm install` has run, so a fresh working copy
+# can still commit. `git commit --no-verify` skips it once.
+[ -x node_modules/.bin/eslint ] || exit 0
+# Nothing is printed unless a check fails.
+output=$(npm run --silent check 2>&1) || { printf '%s\n' "$output"; exit 1; }
