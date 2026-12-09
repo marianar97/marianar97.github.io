@@ -34,7 +34,7 @@ Peter Bevelin brings together ideas from Charles Darwin, Charlie Munger, Richard
 >
 > — Warren Buffett
 
-## Fallacies
+## Biases
 
 **Confirmation bias**
 
