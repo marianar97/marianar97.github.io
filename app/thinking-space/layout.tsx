@@ -24,6 +24,8 @@ export default function ThinkingSpaceLayout({
           </Link>
         </header>
         <Navigation />
+        {/* A note may list its sections here; see note-outline.tsx. */}
+        <div id="note-outline" />
       </aside>
       <div className="min-w-0 pt-17 max-[600px]:pt-0">{children}</div>
     </div>

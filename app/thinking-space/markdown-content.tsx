@@ -6,6 +6,7 @@ import remarkGfm from "remark-gfm";
 import rehypeTableLists from "@/lib/rehype-table-lists";
 import { safeUrl } from "@/lib/safe-url";
 import styles from "./markdown-content.module.css";
+import SystemDiagram from "./system-diagram";
 
 export default function MarkdownContent({ markdown }: { markdown: string }) {
   return (
@@ -17,6 +18,14 @@ export default function MarkdownContent({ markdown }: { markdown: string }) {
         rehypePlugins={[rehypeRaw, rehypeSlug, rehypeTableLists]}
         urlTransform={safeUrl}
         components={{
+          figure: ({ node, children, ...props }) => {
+            const name = node?.properties.dataDiagram;
+            return typeof name === "string" ? (
+              <SystemDiagram name={name}>{children}</SystemDiagram>
+            ) : (
+              <figure {...props}>{children}</figure>
+            );
+          },
           a: ({ href, children }) => {
             if (!href) return children;
             if (href.startsWith("https:"))

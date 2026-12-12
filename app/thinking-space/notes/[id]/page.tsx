@@ -7,6 +7,7 @@ import Article from "../../article";
 import DocumentProperties from "../../document-properties";
 import MarkdownContent from "../../markdown-content";
 import { pageMetadata } from "../../metadata";
+import outlineStyles from "../../note-outline.module.css";
 import styles from "../../thinking-space.module.css";
 
 type Props = { params: Promise<{ id: string }> };
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function NotePage({ params }: Props) {
   const note = await loadNote((await params).id);
+  const outlined = note.id === "system-design";
   return (
     <section
       className="min-h-[65vh] min-w-0 max-[600px]:min-h-0"
@@ -41,13 +43,17 @@ export default async function NotePage({ params }: Props) {
         className={`${styles.readingColumn} min-w-0 pb-[60px] max-[600px]:pb-[40px]`}
       >
         <Link
-          className="block pb-[24px] text-[13px] text-(--fg-2)"
+          className={`block pb-[24px] text-[13px] text-(--fg-2) ${outlined ? "max-[600px]:hidden" : ""}`}
           href="/thinking-space/notes"
         >
           ← All notes
         </Link>
-        <Article className="w-full">
-          <DocumentProperties properties={note.properties} />
+        {/* The System Design note is long and is read to learn, so its sections stay in view. */}
+        <Article
+          className={`w-full ${outlined ? outlineStyles.guide : ""}`}
+          outline={outlined}
+        >
+          {!outlined && <DocumentProperties properties={note.properties} />}
           <MarkdownContent markdown={note.markdown} />
         </Article>
       </div>

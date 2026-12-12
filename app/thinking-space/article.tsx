@@ -1,17 +1,22 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import TableOfContents from "./table-of-contents";
+import NoteOutline from "./note-outline";
+import TableOfContents, { useHeadings } from "./table-of-contents";
 
 // The open note or book, with its table of contents. Focus moves to it when its page opens.
+// With an outline, the sections are always listed beside the note instead of hidden behind lines.
 export default function Article({
   className = "",
+  outline = false,
   children,
 }: {
   className?: string;
+  outline?: boolean;
   children: ReactNode;
 }) {
   const article = useRef<HTMLElement>(null);
+  const { headings, activeId } = useHeadings(article, outline);
 
   useEffect(() => {
     article.current?.focus({ preventScroll: true });
@@ -19,6 +24,7 @@ export default function Article({
 
   return (
     <>
+      {outline && <NoteOutline headings={headings} activeId={activeId} />}
       <article
         ref={article}
         tabIndex={-1}
@@ -27,7 +33,7 @@ export default function Article({
       >
         {children}
       </article>
-      <TableOfContents article={article} />
+      {!outline && <TableOfContents headings={headings} activeId={activeId} />}
     </>
   );
 }
