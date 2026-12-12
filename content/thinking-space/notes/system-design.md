@@ -19,7 +19,7 @@ Each primitive handles one part of the system’s work, like routing a request, 
 When one server can’t handle all the traffic, we can add more servers. A load balancer decides which one gets each incoming request.
 
 <figure data-diagram="load-balancer">
-  <figcaption>The load balancer sends each request to one healthy server. With round robin, A and B take turns.</figcaption>
+  <figcaption>Compare six requests with equal weights and with twice the weight on server A.</figcaption>
 </figure>
 
 What does the load balancer need to know to make that decision?
@@ -42,7 +42,7 @@ Health checks keep traffic away from failed servers. Run a redundant pair of loa
 A client can use one API to read a message or open a profile. The gateway looks at the request path to decide which service should handle it.
 
 <figure data-diagram="api-gateway">
-  <figcaption>One API exposes two paths. The gateway sends each request to the service that owns its path.</figcaption>
+  <figcaption>Try both paths, then remove the token. Does either service see the request?</figcaption>
 </figure>
 
 The two decisions can happen on the same request. A [load balancer](#load-balancer) picks **which gateway instance** receives it. That gateway picks **which service** handles it.
@@ -54,7 +54,7 @@ The gateway is a natural place to handle authentication, rate limits, and reques
 If thousands of people open the same profile, why read it from the database thousands of times? A cache keeps a copy of frequently read data in a faster layer, usually memory.
 
 <figure data-diagram="cache">
-  <figcaption>The profile API checks the cache first. It queries the database only when the profile is missing.</figcaption>
+  <figcaption>Which trip disappears when the API reads the same profile a second time?</figcaption>
 </figure>
 
 - **Filling the cache.** With cache-aside, the API checks the cache first. On a hit, it returns the saved profile. On a miss, it reads the database and saves a copy for next time.
@@ -83,7 +83,7 @@ Two decisions matter as the database grows.
 - **Replication** keeps copies on multiple machines. A replica that lags behind can return stale data. During a network partition, the CAP trade-off is between consistency and availability.
 
 <figure data-diagram="database">
-  <figcaption>Each shard holds a different set of users. To find user 72, read shard B or its replica.</figcaption>
+  <figcaption>Sharding determines where a write goes. Replication determines when another copy sees it.</figcaption>
 </figure>
 
 ### Message queues
@@ -91,7 +91,7 @@ Two decisions matter as the database grows.
 A producer can leave work for a consumer to pick up later. The queue absorbs traffic spikes and lets the user move on while a worker sends an email, generates a report, or encodes a video.
 
 <figure data-diagram="message-queues">
-  <figcaption>In this first-in, first-out queue, the producer adds job C while the worker takes the oldest job, A.</figcaption>
+  <figcaption>A, B and C leave in the same order they arrived. Compare how many jobs wait during a burst and during steady traffic.</figcaption>
 </figure>
 
 - **Queue** (SQS, RabbitMQ). One [worker](#async-jobs-and-workers) handles a message and acknowledges it so the queue can remove it.
@@ -134,7 +134,7 @@ A URL shortener might serve the same redirect millions of times. A social feed m
 **Compute once and serve copies.** Precompute expensive results on writes or in a background job. Serve static content from a [CDN](#cdn), keep hot data in a [cache](#cache), and spread reads across [database replicas](#database).
 
 <figure data-diagram="read-heavy">
-  <figcaption>The client fetches static files from the CDN and sends API requests through the load balancer. The app servers serve most reads from the cache.</figcaption>
+  <figcaption>Follow each request to see when the app needs the database and when it can skip it.</figcaption>
 </figure>
 
 Where does this break down? Writing a celebrity’s post into every follower’s feed is expensive. A hybrid feed can prepare most posts on write and merge posts from high-follower accounts on read.
@@ -162,7 +162,7 @@ Video transcoding, image processing, and bulk imports can take longer than a cli
 **Acknowledge the request and process it later.** Return a job ID right away. Put the work on a [queue](#message-queues) and keep the job’s status and result location in the [database](#database).
 
 <figure data-diagram="async-jobs">
-  <figcaption>The API returns a job ID while the work waits in the queue. A worker processes the job and saves its status.</figcaption>
+  <figcaption>Watch job 42 when the worker fails. The client keeps its ID while another worker retries the job.</figcaption>
 </figure>
 
 If a worker stops responding, a lease or visibility timeout lets another worker pick up the job. The client can poll for progress or receive [live updates](#real-time-updates).
@@ -205,6 +205,10 @@ Choose a protocol based on how long the client can wait and which side needs to 
 | [SSE](#server-sent-events) | The server streams frequent updates to the client. |
 | [WebSockets](#websockets) | Both sides send frequent updates. |
 
+<figure data-diagram="protocols">
+  <figcaption>Time runs from top to bottom. Compare which side sends each message and when the phone has to ask again.</figcaption>
+</figure>
+
 #### Simple polling
 
 The client sends an HTTP request every few seconds. If the interval is five seconds, a message that arrives just after a request waits almost five seconds for the next one.
@@ -244,6 +248,10 @@ Now we need to get the message to the server that can deliver it. The choice dep
 | [Polling](#pulling-via-polling) | The database stores updates for clients to fetch. |
 | [Consistent hashing](#consistent-hashing) | Each server owns a subset of client connections. |
 | [Pub/sub](#pubsub) | A broker tracks which servers subscribe to each topic. |
+
+<figure data-diagram="routing">
+  <figcaption>Watch who starts the exchange and which phones receive the update. Polling starts at the phone. The two push examples start at the source.</figcaption>
+</figure>
 
 #### Pulling via polling
 

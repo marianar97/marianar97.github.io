@@ -37,12 +37,6 @@
   stroke: #a5a5a5;
 }
 
-.arrow {
-  stroke: #696969;
-  fill: none;
-  stroke-width: 1;
-}
-
 .storage {
   fill: #edf3ff;
   stroke: #5c8bf3;
@@ -65,10 +59,6 @@
   stroke: var(--bg);
   stroke-width: 5px;
   stroke-linejoin: round;
-}
-
-.detail {
-  font-size: 11.5px;
 }
 
 .compact {
