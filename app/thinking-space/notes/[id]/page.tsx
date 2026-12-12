@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function NotePage({ params }: Props) {
   const note = await loadNote((await params).id);
-  const outlined = note.id === "system-design";
+  const outlined = note.id === "system-design-primitives";
   return (
     <section
       className="min-h-[65vh] min-w-0 max-[600px]:min-h-0"

@@ -89,7 +89,7 @@ test("each example has a visible outcome and the lesson follows the guide", asyn
   const { readFile } = await import("node:fs/promises");
   const note = await readFile(
     new URL(
-      "../content/thinking-space/notes/system-design.md",
+      "../content/thinking-space/notes/system-design-primitives.md",
       import.meta.url,
     ),
     "utf8",

@@ -67,8 +67,8 @@ article.guide :is(ol, ul) {
   margin-top: 10px;
 }
 
-/* These comparisons fit inside the text column, even on phones. */
-.guide div:has(> table) {
+/* Only the summary tables need more room than the reading column. */
+.guide div:has(> table):not(:has(th:nth-child(4))) {
   width: 100%;
 }
 
@@ -88,6 +88,98 @@ article.guide :is(ol, ul) {
 article.guide table {
   font-size: 16px;
   line-height: 1.45;
+}
+
+.guide :is([id="summary-table"], [id="patterns-summary"]) + div {
+  margin-top: 12px;
+
+  table {
+    table-layout: fixed;
+    font-size: 15px;
+  }
+
+  th:first-child {
+    width: 15%;
+  }
+
+  td ul {
+    margin: 0;
+  }
+
+  td li + li {
+    margin-top: 4px;
+  }
+}
+
+/* The lists of primitives are the longest entries in the patterns table. */
+.guide [id="patterns-summary"] + div th:nth-child(4) {
+  width: 26%;
+}
+
+/* Keep each row together on screens too narrow for the full table. */
+@container (width <= 1136px) {
+  .guide :is([id="summary-table"], [id="patterns-summary"]) + div {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tr {
+      display: block;
+      padding-block: 14px;
+      border-bottom: 1px solid #eee;
+    }
+
+    td {
+      display: block;
+      padding: 6px 0;
+      border: none;
+      font-size: 16px;
+    }
+
+    td:first-child {
+      width: auto;
+      font-size: 18px;
+    }
+
+    td:not(:first-child)::before {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--fg-2);
+      font:
+        500 12px var(--font-sans),
+        sans-serif;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+  }
+
+  .guide [id="summary-table"] + div {
+    td:nth-child(3)::before {
+      content: "Use when";
+    }
+    td:nth-child(4)::before {
+      content: "Challenge";
+    }
+  }
+
+  .guide [id="patterns-summary"] + div {
+    td:nth-child(2)::before {
+      content: "Problem";
+    }
+    td:nth-child(3)::before {
+      content: "Solution";
+    }
+    td:nth-child(4)::before {
+      content: "Primitives";
+    }
+    td:nth-child(5)::before {
+      content: "Challenges";
+    }
+  }
 }
 
 .outline,

@@ -12,7 +12,7 @@ How does a message get from one phone to another? Let’s look at the [primitive
 
 ## Primitives
 
-Each primitive handles one part of the system’s work, like routing a request, storing a message, or delivering a file.
+Each primitive handles one part of the system’s work, like routing a request, storing a message, or delivering a file. You can compare all seven in the [summary table](#summary-table).
 
 ### Load balancer
 
@@ -119,11 +119,23 @@ Store large files such as videos, images, and backups as objects. Keep the owner
 
 Replacing a whole object for every small edit gets expensive. Keep frequently changing fields in the database.
 
+### Summary table
+
+| Primitive | Description | Use when | Challenge |
+| --- | --- | --- | --- |
+| **[Load balancer](#load-balancer)** | Routes incoming requests to the appropriate backend service and spreads traffic across servers so no server becomes a bottleneck<br>- **Layer 4**: transport (routes by IP/port only)<br>- **Layer 7**: application (routes by URL path, headers, cookies; TLS termination) | Almost every client-facing application<br>- **Layer 4**: non-HTTP traffic (raw TCP/UDP), max throughput / lowest latency<br>- **Layer 7**: mostly everything else | - **Single point of failure**: run a redundant pair<br>- **Health checks**: stop sending traffic to dead servers<br>- **Sticky sessions**: make load uneven<br>- **Routing algorithms**: round robin, weighted round robin, least connections, least response time, IP hash |
+| **[API Gateway](#api-gateway)** | Single entry point for clients: routes each request to the right backend service and handles cross-cutting concerns (auth, rate limiting, request validation) | - **Microservices**: clients call one endpoint instead of many services<br>- **Shared concerns** (auth, rate limiting) you don't want to rebuild in every service | - **Single point of failure**: run multiple instances behind a load balancer<br>- **Extra hop**: adds latency to every request |
+| **[Cache](#cache)** | Stores copies of frequently read data in a fast layer (usually memory) for faster retrieval | - Read-heavy applications<br>- Low latency is important | - **Eviction** (cache is full): LRU, LFU, FIFO<br>- **Staleness**: TTL, delete key on write<br>- **Read/write strategies**: cache-aside, write-through, write-behind<br>- **Failure modes**: cache stampede, hot keys, cold start |
+| **[Database](#database)** | - **Relational (SQL)**: structured schema, joins / complex queries, ACID transactions<br>- **Key-value** (NoSQL): values stored and read by key<br>- **Document** (NoSQL): JSON-like documents with flexible fields<br>- **Wide-column** (NoSQL): rows with flexible columns, grouped by partition key<br>- **Columnar**: data stored by column instead of by row | Any persistent state (app servers are stateless)<br>- **SQL by default**: especially when you need transactions (payments, inventory, bookings) or joins across related data<br>- **NoSQL** when you always look up by a known key (no joins), or the schema changes often<br>- **Wide-column**: write-heavy workloads, time series<br>- **Columnar**: analytics over huge datasets | - **Scaling**: sharding, shard key choice, hot partitions, cross-shard joins<br>- **Replication**: replication lag → stale reads; CAP (consistency vs availability during a partition)<br>- **Indexing**: faster reads, slower writes<br>- **Denormalized documents**: no joins on read, but one change can touch many documents |
+| **[Message Queues](#message-queues)** | Holds messages from producers until consumers are ready to process them, decoupling the two<br>- **Queue** (SQS, RabbitMQ): each message handled by one consumer, then deleted<br>- **Stream / log** (Kafka): messages kept; many consumers can read and replay | - Heavy or long-running work (video encoding, reports)<br>- User doesn't wait for the result (emails, notifications)<br>- **Traffic spikes**: queue buffers bursts<br>- **Fan-out**: one event, many consumers | - **Delivery**: at-least-once → consumers must be idempotent<br>- **Failures**: retries with backoff; dead-letter queue for messages that keep failing<br>- **Ordering**: only per partition (Kafka) or FIFO queue |
+| **[CDN](#cdn)** | Caches static content at edge locations closer to the user | - Users spread across regions<br>- Lots of static or media content (images, video, JS/CSS)<br>- Offload read traffic from the origin | - **Stale assets**: TTL; versioned filenames (`app.3f9a.js`) so each deploy gets a new URL; purge for urgent changes<br>- **Cache misses**: the first request per edge goes to the origin, so the origin must still handle miss traffic |
+| **[Blob Storage](#blob-storage)** | Cloud storage for large amounts of unstructured data | - **Blobs**: Store videos, images, files, backups <br>- **Pattern**: file in blob storage, metadata (owner, URL, size) in the database | - **Large uploads**: presigned URLs so clients upload directly<br>- **Whole-object writes**: files are replaced, not edited in place → not for small, frequently changing data |
+
 <div id="system-design-patterns"></div>
 
 ## Patterns
 
-A pattern combines primitives to solve a recurring problem. For example, what happens when a million people request the same page?
+A pattern combines primitives to solve a recurring problem. For example, what happens when a million people request the same page? Compare all four patterns in the [summary table](#patterns-summary).
 
 <div id="read-heavy"></div>
 
@@ -178,6 +190,17 @@ In chat, live comments, collaborative editors, and ride tracking, a client needs
 <figure data-diagram="live-connections">
   <figcaption>The broker sends updates to servers subscribed to the room. Each server forwards them over its open connections.</figcaption>
 </figure>
+
+### Patterns summary
+
+| Pattern | Problem | Solution | Primitives | Challenges |
+| --- | --- | --- | --- | --- |
+| [**Read-Heavy Systems**](#read-heavy-systems) | Reads ≫ writes: computing the answer on every read overwhelms the database<br>**e.g.** URL shortener, Instagram, Twitter feed | **Compute once, serve copies**<br>- Precompute expensive results at write time (or async)<br>- Every read does little work | - [**CDN**](#cdn): static / semi-static content on edge servers<br>- [**Cache**](#cache) (Redis): hot data in memory<br>- [**Read replicas**](#database): spread reads across DB copies<br>- [**Database**](#database): source of truth | - **Fan-out on write vs read**: precomputed feeds break for celebrity accounts → hybrid |
+| [**Event-Driven Systems**](#event-driven-systems) | One action triggers many reactions<br>- Producer calls every consumer directly → must know all of them and wait for all to finish<br>**e.g.** order placed → email, inventory, analytics | **Broadcast one event**<br>- Producer publishes once, doesn't know who listens<br>- Consumers react independently | - [**Broker**](#message-queues): holds events between producer and consumers<br>- [**Pub/sub topics**](#message-queues) (SNS, Redis Pub/Sub): one event → many subscribers<br>- [**Log / stream**](#message-queues) (Kafka): keeps events; consumers can replay | - **Eventual consistency**: consumers finish at different times<br>- **Debugging**: no single place to trace an event → correlation IDs |
+| [**Async Jobs and Workers**](#async-jobs-and-workers) | Request needs heavy / slow work<br>- Doing it in the request path → user waits with no response, timeouts<br>**e.g.** image processing, video transcoding, bulk imports | **Acknowledge now, process later**<br>- Return a job ID right away<br>- Workers do the heavy work in the background | - **API server**: accepts request, returns job ID<br>- [**Queue**](#message-queues): buffers jobs between API and workers<br>- **Workers**: pull jobs and do the heavy work<br>- [**Database**](#database): job metadata (ID, status, result location) | - **Stuck jobs**: lease / visibility timeout so another worker picks it up<br>- **Progress**: client polls status or gets pushed updates → [Real-time Updates](#real-time-updates) |
+| [**Real-time Updates**](#real-time-updates) | Clients need changes the moment they happen<br>- Client re-fetching on its own → stale screens, wasted requests<br>**e.g.** chat, live comments, collaborative editors, ride tracking | **Keep a connection open and push**<br>- Server → client: long polling, SSE, or WebSockets<br>- Source → server: push each update to the server holding the client's connection | - [**Load balancer**](#load-balancer): L4 for WebSockets; least connections<br>- [**Pub/sub**](#message-queues) (Redis): routes updates to the servers holding subscribers' connections<br>- [**Database**](#database): stored updates for polling and catch-up after a reconnect | - **Stateful connections**: harder to scale; clients reconnect when a server dies<br>- **Routing**: which server holds a user's connection → consistent hashing or pub/sub |
+
+For the challenges of each component, see the [primitives summary table](#summary-table).
 
 <div id="pattern-deep-dives"></div>
 
