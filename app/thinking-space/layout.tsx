@@ -3,7 +3,7 @@ import { site } from "@/lib/content";
 import Navigation from "./navigation";
 import styles from "./thinking-space.module.css";
 
-// The site name and section links stay in place while the bookshelf, notes, and links change beside them.
+// The site name and section links stay in place as readers move between pages.
 export default function ThinkingSpaceLayout({
   children,
 }: {

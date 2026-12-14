@@ -57,6 +57,14 @@
   max-width: var(--note-width);
 }
 
+.experiment h3 + blockquote {
+  margin-top: 14px;
+}
+
+.experiment blockquote p + p {
+  margin-top: 14px;
+}
+
 /* Center the reading column in the full layout while respecting the space reserved for navigation.
    A book's header starts at the same left edge as the text below it. */
 .readingColumn,
@@ -97,11 +105,12 @@
   }
   .navigation {
     flex-direction: row;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 10px clamp(10px, calc(25vw - 70px), 27px);
     padding-block: 24px 29px;
   }
   .navigation a {
-    font-size: 15px;
+    font-size: clamp(14px, 4.3vw, 15px);
   }
   .propertyRow {
     grid-template-columns: 76px minmax(0, 1fr);

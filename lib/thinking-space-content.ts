@@ -6,7 +6,7 @@ import type {
   DocumentProperty,
   LinkItem,
 } from "./thinking-space";
-// These two are written with ".ts" so that scripts/check-content.mjs can load this file with plain Node.
+// The ".ts" extensions let scripts/check-content.mjs load this file with plain Node.
 import { parseFrontmatter } from "./thinking-space-frontmatter.ts";
 import { isShelfProperty, shelfBook } from "./thinking-space-shelf.ts";
 
@@ -80,6 +80,46 @@ export async function loadNotes(): Promise<DocumentEntry[]> {
     }),
   );
   return notes.sort((left, right) => left.title.localeCompare(right.title));
+}
+
+// The list and the note use stills so the full experiment only runs when opened.
+export async function loadExperiments() {
+  const ids = await markdownIds("experiments");
+  const experiments = await Promise.all(
+    ids.map(async (id) => {
+      const file = `experiments/${id}.md`;
+      const { body, properties } = await readDocument("experiments", id);
+      const date = requireText(properties, "date", file);
+      const day = new Date(`${date}T00:00:00Z`);
+      if (
+        Number.isNaN(day.valueOf()) ||
+        day.toISOString().slice(0, 10) !== date
+      )
+        throw new Error(`${file} needs a date in YYYY-MM-DD format.`);
+      if (!body.trim()) throw new Error(`${file} needs the prompts.`);
+
+      const outcome = `/experiments/${id}.html`;
+      const preview = `/experiments/${id}.webp`;
+      const thumbnail = `/experiments/${id}-thumb.webp`;
+      for (const asset of [outcome, preview, thumbnail]) {
+        await access(path.join(process.cwd(), "public", asset)).catch(() => {
+          throw new Error(`${file} needs public${asset}.`);
+        });
+      }
+      return {
+        id,
+        date,
+        title: requireText(properties, "title", file),
+        subtitle: requireText(properties, "subtitle", file),
+        previewAlt: requireText(properties, "preview-alt", file),
+        markdown: body,
+        outcome,
+        preview,
+        thumbnail,
+      };
+    }),
+  );
+  return experiments.sort((a, b) => b.date.localeCompare(a.date));
 }
 
 // A book is one file in books/ and one cover picture. The file holds the writing, and its properties

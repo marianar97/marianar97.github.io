@@ -8,7 +8,7 @@ import bookEffects from "./book.module.css";
 export const metadata: Metadata = pageMetadata(
   "/thinking-space",
   "Thinking space",
-  "Books, notes, and links worth returning to.",
+  "Books, notes, links, and experiments with AI.",
 );
 
 export default async function BookshelfPage() {

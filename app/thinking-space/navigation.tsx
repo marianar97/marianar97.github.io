@@ -8,6 +8,7 @@ const sections = [
   { href: "/thinking-space", label: "Bookshelf" },
   { href: "/thinking-space/notes", label: "Notes" },
   { href: "/thinking-space/links", label: "Links" },
+  { href: "/thinking-space/experimenting-with-ai", label: "Experiments" },
 ];
 
 export default function Navigation() {

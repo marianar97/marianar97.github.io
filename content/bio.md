@@ -7,6 +7,6 @@ I wrote my first program at 13 with LEGO Mindstorms. That curiosity eventually b
 
 **Tinkering about**: epistemology and healthcare\
 **Currently reading**: The picture of Dorian Gray\
-**Experimenting with**: AI agents and harnesses
+**Experimenting with**: [AI agents and harnesses](/thinking-space/experimenting-with-ai)
 
 
