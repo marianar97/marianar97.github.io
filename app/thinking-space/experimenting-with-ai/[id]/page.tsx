@@ -33,6 +33,43 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ExperimentPage({ params }: Props) {
   const experiment = await loadExperiment((await params).id);
+  const launch = {
+    href: experiment.outcome,
+    target: "_blank",
+    rel: "noopener noreferrer",
+  };
+  const preview = (
+    <Image
+      src={experiment.preview}
+      alt={experiment.previewAlt}
+      width={1440}
+      height={960}
+      unoptimized
+      className="mb-[12px] h-auto w-full rounded-[5px]"
+    />
+  );
+  const label = (
+    <>
+      <span className="underline decoration-[#ddd] underline-offset-4 group-hover:decoration-current">
+        {experiment.linkLabel}
+      </span>{" "}
+      <span aria-hidden="true">↗</span>
+    </>
+  );
+
+  if (experiment.previewOnly) {
+    return (
+      <div className={styles.readingColumn}>
+        <a {...launch} className="block">
+          {preview}
+        </a>
+        <a {...launch} className="group text-[13px]">
+          {label}
+        </a>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.readingColumn}>
       <div className="flex items-baseline justify-between gap-[12px] pb-[24px] text-[13px] text-(--fg-2)">
@@ -49,24 +86,9 @@ export default async function ExperimentPage({ params }: Props) {
           <h1>{experiment.title}</h1>
           <p>{experiment.subtitle}</p>
         </header>
-        <a
-          href={experiment.outcome}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group mb-[36px] block text-[13px]"
-        >
-          <Image
-            src={experiment.preview}
-            alt={experiment.previewAlt}
-            width={1440}
-            height={960}
-            unoptimized
-            className="mb-[12px] h-auto w-full rounded-[5px]"
-          />
-          <span className="underline decoration-[#ddd] underline-offset-4 group-hover:decoration-current">
-            Open the experiment in a new tab
-          </span>{" "}
-          <span aria-hidden="true">↗</span>
+        <a {...launch} className="group mb-[36px] block text-[13px]">
+          {preview}
+          {label}
         </a>
         <MarkdownContent markdown={experiment.markdown} />
       </Article>

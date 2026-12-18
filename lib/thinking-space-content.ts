@@ -96,8 +96,12 @@ export async function loadExperiments() {
         day.toISOString().slice(0, 10) !== date
       )
         throw new Error(`${file} needs a date in YYYY-MM-DD format.`);
-      if (!body.trim()) throw new Error(`${file} needs the prompts.`);
+      const previewOnly =
+        textProperty(properties, "presentation") === "preview";
+      if (!previewOnly && !body.trim())
+        throw new Error(`${file} needs the prompts.`);
 
+      const fragment = textProperty(properties, "fragment");
       const outcome = `/experiments/${id}.html`;
       const preview = `/experiments/${id}.webp`;
       const thumbnail = `/experiments/${id}-thumb.webp`;
@@ -110,10 +114,18 @@ export async function loadExperiments() {
         id,
         date,
         title: requireText(properties, "title", file),
-        subtitle: requireText(properties, "subtitle", file),
+        subtitle: previewOnly
+          ? undefined
+          : requireText(properties, "subtitle", file),
+        previewOnly,
         previewAlt: requireText(properties, "preview-alt", file),
+        linkLabel:
+          textProperty(properties, "link-label") ??
+          "Open the experiment in a new tab",
         markdown: body,
-        outcome,
+        outcome: fragment
+          ? `${outcome}#${encodeURIComponent(fragment)}`
+          : outcome,
         preview,
         thumbnail,
       };

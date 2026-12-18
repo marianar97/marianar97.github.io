@@ -45,9 +45,11 @@ export default async function ExperimentsPage() {
                 <h2 className="mt-[5px] mb-[7px] text-[17px] leading-[1.4] font-medium decoration-[#ddd] underline-offset-4 group-hover:underline">
                   {title}
                 </h2>
-                <p className="text-[14px] leading-[1.55] text-(--fg-2)">
-                  {subtitle}
-                </p>
+                {subtitle && (
+                  <p className="text-[14px] leading-[1.55] text-(--fg-2)">
+                    {subtitle}
+                  </p>
+                )}
               </div>
             </Link>
           </li>
