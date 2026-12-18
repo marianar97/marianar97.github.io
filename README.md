@@ -1,20 +1,17 @@
 # marianaramirezduque.com
 
-Personal website for Mariana Ramirez Duque: a home page with bio and portrait,
-and the thinking space — a bookshelf (`/thinking-space`), notes
-(`/thinking-space/notes`), links (`/thinking-space/links`), and experiments
-(`/thinking-space/experimenting-with-ai`). Each entry has its own page, such as
-`/thinking-space/notes/mental-models`.
 
 ## Adding an experiment
 
 Use `content/thinking-space/experiments/time-machine.md` as a template. Give
-the new file a lowercase, hyphenated name. The title, subtitle, date, and
-preview description go in the frontmatter. Write the prompts below it.
+the new file a lowercase, hyphenated name. The page is built from the
+frontmatter: the title, date, and an optional subtitle, the address of the
+experiment (`href`), and the paths of its preview and thumbnail. Anything you
+write below the frontmatter, such as the prompts, is optional and shown as
+written.
 
-In `public/experiments/`, use the same name for the standalone result
-(`<id>.html`), its preview (`<id>.webp`), and a thumbnail (`<id>-thumb.webp`).
-Both images use a 3:2 aspect ratio. The list shows new experiments first.
+Put the standalone result and both images in `public/experiments/`. Both
+images use a 3:2 aspect ratio. The list shows new experiments first.
 
 ## Stack
 

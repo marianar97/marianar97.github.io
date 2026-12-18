@@ -2,7 +2,10 @@
 title: Mariana’s Time Machine
 date: 2026-12-14
 subtitle: I asked Codex to tell my story in 3D, from our dial-up computer in Medellín to my Mac in San Francisco.
+href: /experiments/time-machine.html
+preview: /experiments/time-machine.webp
 preview-alt: A 3D desktop computer and a red landline in the first of seven scenes on a timeline that starts in 2006.
+thumbnail: /experiments/time-machine-thumb.webp
 ---
 ## Prompts
 

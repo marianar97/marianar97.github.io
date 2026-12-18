@@ -47,10 +47,10 @@ export default async function ExperimentPage({ params }: Props) {
       <Article className={styles.experiment}>
         <header className={markdownStyles.prose}>
           <h1>{experiment.title}</h1>
-          <p>{experiment.subtitle}</p>
+          {experiment.subtitle && <p>{experiment.subtitle}</p>}
         </header>
         <a
-          href={experiment.outcome}
+          href={experiment.href}
           target="_blank"
           rel="noopener noreferrer"
           className="group mb-[36px] block text-[13px]"
@@ -64,11 +64,13 @@ export default async function ExperimentPage({ params }: Props) {
             className="mb-[12px] h-auto w-full rounded-[5px]"
           />
           <span className="underline decoration-[#ddd] underline-offset-4 group-hover:decoration-current">
-            Open the experiment in a new tab
+            {experiment.linkLabel}
           </span>{" "}
           <span aria-hidden="true">↗</span>
         </a>
-        <MarkdownContent markdown={experiment.markdown} />
+        {experiment.markdown && (
+          <MarkdownContent markdown={experiment.markdown} />
+        )}
       </Article>
     </div>
   );

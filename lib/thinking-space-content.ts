@@ -82,7 +82,13 @@ export async function loadNotes(): Promise<DocumentEntry[]> {
   return notes.sort((left, right) => left.title.localeCompare(right.title));
 }
 
-// The list and the note use stills so the full experiment only runs when opened.
+// A path on this site, such as "/experiments/herdr-lab.html#4k". A path that starts with "//" names
+// another site, so it is refused.
+const sitePath = /^\/(?!\/)[\w./-]+(#[\w-]+)?$/;
+
+// An experiment's page is built from its frontmatter alone: where the experiment and its two stills
+// are, and the words around them. The Markdown below the frontmatter is optional and shown as written.
+// The list and the page use stills so the full experiment only runs when opened.
 export async function loadExperiments() {
   const ids = await markdownIds("experiments");
   const experiments = await Promise.all(
@@ -96,12 +102,20 @@ export async function loadExperiments() {
         day.toISOString().slice(0, 10) !== date
       )
         throw new Error(`${file} needs a date in YYYY-MM-DD format.`);
-      if (!body.trim()) throw new Error(`${file} needs the prompts.`);
 
-      const outcome = `/experiments/${id}.html`;
-      const preview = `/experiments/${id}.webp`;
-      const thumbnail = `/experiments/${id}-thumb.webp`;
-      for (const asset of [outcome, preview, thumbnail]) {
+      const href = requireText(properties, "href", file);
+      const preview = requireText(properties, "preview", file);
+      const thumbnail = requireText(properties, "thumbnail", file);
+      for (const [name, value] of [
+        ["href", href],
+        ["preview", preview],
+        ["thumbnail", thumbnail],
+      ]) {
+        if (!sitePath.test(value))
+          throw new Error(
+            `${file} needs its ${name} to be a path on this site, such as /experiments/${id}.html.`,
+          );
+        const asset = value.split("#")[0];
         await access(path.join(process.cwd(), "public", asset)).catch(() => {
           throw new Error(`${file} needs public${asset}.`);
         });
@@ -110,10 +124,13 @@ export async function loadExperiments() {
         id,
         date,
         title: requireText(properties, "title", file),
-        subtitle: requireText(properties, "subtitle", file),
+        subtitle: textProperty(properties, "subtitle"),
         previewAlt: requireText(properties, "preview-alt", file),
-        markdown: body,
-        outcome,
+        linkLabel:
+          textProperty(properties, "link-label") ??
+          "Open the experiment in a new tab",
+        markdown: body.trim() ? body : undefined,
+        href,
         preview,
         thumbnail,
       };
