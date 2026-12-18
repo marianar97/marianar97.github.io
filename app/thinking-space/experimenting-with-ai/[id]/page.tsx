@@ -50,7 +50,7 @@ export default async function ExperimentPage({ params }: Props) {
           {experiment.subtitle && <p>{experiment.subtitle}</p>}
         </header>
         <a
-          href={experiment.outcome}
+          href={experiment.href}
           target="_blank"
           rel="noopener noreferrer"
           className="group mb-[36px] block text-[13px]"

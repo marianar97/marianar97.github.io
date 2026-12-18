@@ -1,8 +1,9 @@
 ---
-title: Herdr Interactive Lab
-date: 2026-12-17
-presentation: preview
-preview-alt: Open Herdr Interactive Lab in 4K in a new tab
-fragment: 4k
-link-label: Play in 4K
+title: Learning how Agent Factories work using AI
+date: 2026-12-14
+subtitle: Create a gamified learning experience to learn how to use Herdr
+href: /experiments/herdr-lab.html
+preview: /experiments/herdr-lab.webp
+preview-alt: A 3D gamified learning experience explaining how the control agent works.
+thumbnail: /experiments/herdr-lab-thumb.webp
 ---
