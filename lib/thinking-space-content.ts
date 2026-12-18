@@ -117,12 +117,11 @@ export async function loadExperiments() {
         subtitle: previewOnly
           ? undefined
           : requireText(properties, "subtitle", file),
-        previewOnly,
         previewAlt: requireText(properties, "preview-alt", file),
         linkLabel:
           textProperty(properties, "link-label") ??
           "Open the experiment in a new tab",
-        markdown: body,
+        markdown: previewOnly ? undefined : body,
         outcome: fragment
           ? `${outcome}#${encodeURIComponent(fragment)}`
           : outcome,
