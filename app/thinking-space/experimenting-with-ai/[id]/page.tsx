@@ -38,6 +38,12 @@ export default async function ExperimentPage({ params }: Props) {
     target: "_blank",
     rel: "noopener noreferrer",
   };
+  const header = (
+    <header className={markdownStyles.prose}>
+      <h1>{experiment.title}</h1>
+      {experiment.subtitle && <p>{experiment.subtitle}</p>}
+    </header>
+  );
   const preview = (
     <Image
       src={experiment.preview}
@@ -60,6 +66,7 @@ export default async function ExperimentPage({ params }: Props) {
   if (experiment.previewOnly) {
     return (
       <div className={styles.readingColumn}>
+        {header}
         <a {...launch} className="block">
           {preview}
         </a>
@@ -82,10 +89,7 @@ export default async function ExperimentPage({ params }: Props) {
         <time dateTime={experiment.date}>{formatDate(experiment.date)}</time>
       </div>
       <Article className={styles.experiment}>
-        <header className={markdownStyles.prose}>
-          <h1>{experiment.title}</h1>
-          <p>{experiment.subtitle}</p>
-        </header>
+        {header}
         <a {...launch} className="group mb-[36px] block text-[13px]">
           {preview}
           {label}
