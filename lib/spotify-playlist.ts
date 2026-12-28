@@ -110,7 +110,7 @@ export class SpotifyPlaylistPlayback {
       if (this.wantsPlayback && !this.state.playing) {
         this.update({ starting: false, stalled: true });
       }
-    }, 10000);
+    }, 1000);
   }
 
   connect(controller: SpotifyController, loadedUri: string) {
@@ -179,12 +179,19 @@ export class SpotifyPlaylistPlayback {
     if (this.disposed) return;
     this.wantsPlayback = true;
     this.update({ starting: !this.state.playing, stalled: false });
-    this.waitForPlayback();
+    // A slow iframe is still connecting. Offer a click only after Spotify
+    // received a play request and hasn't confirmed playback.
     if (this.state.ready) {
+      this.waitForPlayback();
       try {
         this.controller?.resume();
-      } catch {
-        this.fail();
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "NotAllowedError") {
+          clearTimeout(this.startTimer);
+          this.update({ starting: false, stalled: true });
+        } else {
+          this.fail();
+        }
       }
     }
   }
@@ -211,6 +218,7 @@ export class SpotifyPlaylistPlayback {
 
   private skip(direction: number) {
     if (this.disposed || this.tracks.length < 2) return;
+    clearTimeout(this.startTimer);
     if (this.state.ready) this.controller?.pause();
     const index =
       (this.state.index + direction + this.tracks.length) % this.tracks.length;
@@ -227,7 +235,6 @@ export class SpotifyPlaylistPlayback {
       unavailable: false,
     });
     this.waitForReady();
-    this.waitForPlayback();
     this.loadSelectedTrack();
   }
 
@@ -252,6 +259,7 @@ export class SpotifyPlaylistPlayback {
     this.wantsPlayback = false;
     clearTimeout(this.readyTimer);
     clearTimeout(this.startTimer);
+    if (this.state.ready) this.controller?.pause();
     this.controller?.destroy();
     this.controller = null;
   }

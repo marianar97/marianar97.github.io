@@ -45,16 +45,17 @@ function loadSpotifyApi() {
   return window.__portraitSpotifyApi;
 }
 
-export function usePortraitAudio(enabled: boolean) {
+export function usePortraitAudio() {
   const hostRef = useRef<HTMLDivElement>(null);
   const playbackRef = useRef<SpotifyPlaylistPlayback | null>(null);
+  const [session, setSession] = useState(0);
   const [state, setState] = useState(() =>
     initialPlaylistState(portraitPlaylist.tracks[0]),
   );
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!enabled || !host) return;
+    if (!host) return;
     let active = true;
     const playback = new SpotifyPlaylistPlayback(
       portraitPlaylist.tracks,
@@ -65,13 +66,12 @@ export function usePortraitAudio(enabled: boolean) {
     void loadSpotifyApi()
       .then((api) => {
         if (!active) return;
-        // Preserve any play/skip requests made while the API was loading.
-        setState(playback.state);
+        const initialUri = playback.track.uri;
         const mount = document.createElement("div");
         host.appendChild(mount);
         api.createController(
           mount,
-          { width: 352, height: 152, uri: playback.track.uri },
+          { width: 352, height: 152, uri: initialUri },
           (controller) => {
             if (!active) {
               controller.destroy();
@@ -95,10 +95,8 @@ export function usePortraitAudio(enabled: boolean) {
               allow.add("autoplay");
               iframe.setAttribute("allow", [...allow].join("; "));
             }
-            // Preserve eager loading and attach listeners before navigating the iframe.
-            const selectedUri = playback.track.uri;
-            playback.connect(controller, selectedUri);
-            controller.loadUri(selectedUri);
+            // createController already requested the first track.
+            playback.connect(controller, initialUri);
           },
         );
       })
@@ -112,21 +110,28 @@ export function usePortraitAudio(enabled: boolean) {
       playback.destroy();
       host.replaceChildren();
     };
-  }, [enabled]);
+  }, [session]);
+
+  function reset() {
+    // Prepare a fresh first track without accepting late events from this one.
+    playbackRef.current?.destroy();
+    setState(initialPlaylistState(portraitPlaylist.tracks[0]));
+    setSession((value) => value + 1);
+  }
 
   return {
     hostRef,
+    reset,
     track: portraitPlaylist.tracks[state.index] ?? portraitPlaylist.tracks[0],
-    canSkip: enabled && portraitPlaylist.tracks.length > 1,
-    ready: enabled && state.ready,
-    playing: enabled && state.playing,
-    starting: enabled && state.starting,
-    stalled: enabled && state.stalled,
+    canSkip: portraitPlaylist.tracks.length > 1,
+    ready: state.ready,
+    playing: state.playing,
+    starting: state.starting,
+    stalled: state.stalled,
     unavailable: state.unavailable,
     position: state.position,
     duration: state.duration,
     start: () => playbackRef.current?.start(),
-    pause: () => playbackRef.current?.pause(),
     toggle: () => playbackRef.current?.toggle(),
     previous: () => playbackRef.current?.previous(),
     next: () => playbackRef.current?.next(),

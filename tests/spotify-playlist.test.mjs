@@ -66,6 +66,20 @@ function setup(t) {
   return { player, controller, listeners, calls, update };
 }
 
+test("prepares the initial track silently and plays it immediately on request", (t) => {
+  const { player, controller, listeners, calls, update } = setup(t);
+  player.connect(controller, tracks[0].uri);
+  listeners.ready();
+  assert.deepEqual(calls, []);
+  assert.equal(player.state.playing, false);
+  player.start();
+  assert.deepEqual(calls, ["resume"]);
+  update({ isBuffering: true });
+  assert.equal(player.state.playing, false);
+  update();
+  assert.equal(player.state.playing, true);
+});
+
 test("preserves a skip and play request made before Spotify creates the iframe", (t) => {
   const { player, controller, listeners, calls, update } = setup(t);
   player.start();
@@ -203,6 +217,51 @@ test("reports stalled playback and recovers when Spotify eventually starts", (t)
   update();
   assert.equal(player.state.stalled, false);
   assert.equal(player.state.playing, true);
+});
+
+test("only offers click-to-play after a ready Spotify player fails to start", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const { player, controller, listeners, calls, update } = setup(t);
+  player.start();
+  t.mock.timers.tick(11000);
+  assert.equal(player.state.stalled, false);
+  player.connect(controller, tracks[0].uri);
+  listeners.ready();
+  t.mock.timers.tick(1000);
+  assert.equal(player.state.stalled, true);
+  player.start();
+  assert.deepEqual(calls, ["resume", "resume"]);
+  update();
+  assert.equal(player.state.stalled, false);
+  assert.equal(player.state.playing, true);
+});
+
+test("a denied autoplay request can be retried immediately", (t) => {
+  const { player, controller, listeners, update } = setup(t);
+  player.connect(controller, tracks[0].uri);
+  listeners.ready();
+  controller.resume = () => {
+    throw new DOMException("User gesture required", "NotAllowedError");
+  };
+  player.start();
+  assert.equal(player.state.stalled, true);
+  assert.equal(player.state.unavailable, false);
+  controller.resume = () => update();
+  player.toggle();
+  assert.equal(player.state.playing, true);
+  assert.equal(player.state.stalled, false);
+});
+
+test("stopping the portrait silences Spotify and ignores late events", (t) => {
+  const { player, controller, listeners, calls, update } = setup(t);
+  player.connect(controller, tracks[0].uri);
+  listeners.ready();
+  player.start();
+  update();
+  player.destroy();
+  listeners.ready();
+  update({ isPaused: true, position: tracks[0].duration });
+  assert.deepEqual(calls, ["resume", "pause", "destroy"]);
 });
 
 test("parses Spotify playlist share URLs and rejects unrelated URLs", () => {
