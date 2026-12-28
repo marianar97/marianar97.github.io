@@ -12,7 +12,7 @@ import {
 import { createPortal } from "react-dom";
 import { FaSpotify } from "react-icons/fa";
 import { portraitPlaylistUrl } from "@/lib/portrait-music";
-import { usePortraitAudio } from "./use-portrait-audio";
+import { SPOTIFY_IFRAME_API_URL, usePortraitAudio } from "./use-portrait-audio";
 import PortraitPlayer from "./portrait-player";
 
 const description =
@@ -49,34 +49,18 @@ function Poster() {
   );
 }
 
-// One Spotify controller lives for the whole session, across every video loop.
-function PortraitMusic() {
-  const { hostRef, start, toggle, previous, next, ...music } =
-    usePortraitAudio();
-  return (
-    <>
-      <div className="portrait-player-overlay">
-        <PortraitPlayer
-          {...music}
-          onToggle={toggle}
-          onPrevious={previous}
-          onNext={next}
-        />
-      </div>
-      {music.stalled && !music.unavailable && (
-        <button type="button" className="portrait-start-music" onClick={start}>
-          Play music
-        </button>
-      )}
-      <div ref={hostRef} className="portrait-audio" aria-hidden inert />
-    </>
-  );
-}
-
-function AnimatedPortrait() {
+function AnimatedPortrait({ onError }: { onError: () => void }) {
+  const {
+    hostRef,
+    start: startMusic,
+    reset,
+    toggle,
+    previous,
+    next,
+    ...music
+  } = usePortraitAudio();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [running, setRunning] = useState(false);
-  const [unavailable, setUnavailable] = useState(false);
   const [tooltip, setTooltip] = useState("");
   const tooltipId = useId();
   const tooltipRef = useRef<HTMLSpanElement>(null);
@@ -122,24 +106,33 @@ function AnimatedPortrait() {
     setTooltip("");
   }
 
-  function start() {
+  useEffect(() => {
     const video = videoRef.current;
-    if (!video || running) return;
-    setRunning(true);
+    // The first 125 frames are a full Medellín cycle. Don't spend any of
+    // them waiting for Spotify or the visitor's click to allow playback.
+    if (!running || (!music.playing && !music.unavailable) || !video?.paused)
+      return;
     void video.play().catch((error) => {
-      // Resetting while the first frames are loading aborts this promise.
-      if (error.name !== "AbortError") setRunning(false);
+      if (error.name !== "AbortError") onError();
     });
+  }, [running, music.playing, music.unavailable, onError]);
+
+  function start() {
+    if (running) return;
+    setRunning(true);
+    startMusic();
   }
 
   function stop() {
     hideTooltip();
     setRunning(false);
-    // load() restores the poster and cancels any in-flight download.
-    videoRef.current?.load();
+    reset();
+    const video = videoRef.current;
+    if (video) {
+      video.preload = "none";
+      video.load();
+    }
   }
-
-  if (unavailable) return <Poster />;
 
   return (
     <div className="portrait-artwork">
@@ -177,12 +170,31 @@ function AnimatedPortrait() {
           muted
           loop
           playsInline
-          preload="none"
+          preload={running ? "auto" : "none"}
           aria-hidden="true"
-          onError={() => setUnavailable(true)}
+          onError={onError}
         />
       </button>
-      {running && <PortraitMusic />}
+      {running && (
+        <div className="portrait-player-overlay">
+          <PortraitPlayer
+            {...music}
+            onToggle={toggle}
+            onPrevious={previous}
+            onNext={next}
+          />
+        </div>
+      )}
+      {running && music.stalled && !music.unavailable && (
+        <button
+          type="button"
+          className="portrait-start-music"
+          onClick={startMusic}
+        >
+          Play music
+        </button>
+      )}
+      <div ref={hostRef} className="portrait-audio" aria-hidden inert />
       {tooltip &&
         createPortal(
           <span
@@ -200,6 +212,7 @@ function AnimatedPortrait() {
 }
 
 export default function Portrait() {
+  const [unavailable, setUnavailable] = useState(false);
   const animationEnabled = useSyncExternalStore(
     subscribeToViewport,
     getAnimationEnabled,
@@ -207,7 +220,17 @@ export default function Portrait() {
   );
   return (
     <figure className="home-portrait anim d2">
-      {animationEnabled ? <AnimatedPortrait /> : <Poster />}
+      <link
+        rel="preload"
+        as="script"
+        href={SPOTIFY_IFRAME_API_URL}
+        media={animationQuery}
+      />
+      {animationEnabled && !unavailable ? (
+        <AnimatedPortrait onError={() => setUnavailable(true)} />
+      ) : (
+        <Poster />
+      )}
       <a
         className="portrait-spotify-link social-icon"
         href={portraitPlaylistUrl}

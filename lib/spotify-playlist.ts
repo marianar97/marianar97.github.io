@@ -110,7 +110,7 @@ export class SpotifyPlaylistPlayback {
       if (this.wantsPlayback && !this.state.playing) {
         this.update({ starting: false, stalled: true });
       }
-    }, 3000);
+    }, 1000);
   }
 
   connect(controller: SpotifyController, loadedUri: string) {

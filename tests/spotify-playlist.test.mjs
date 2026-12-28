@@ -66,6 +66,20 @@ function setup(t) {
   return { player, controller, listeners, calls, update };
 }
 
+test("prepares the initial track silently and plays it immediately on request", (t) => {
+  const { player, controller, listeners, calls, update } = setup(t);
+  player.connect(controller, tracks[0].uri);
+  listeners.ready();
+  assert.deepEqual(calls, []);
+  assert.equal(player.state.playing, false);
+  player.start();
+  assert.deepEqual(calls, ["resume"]);
+  update({ isBuffering: true });
+  assert.equal(player.state.playing, false);
+  update();
+  assert.equal(player.state.playing, true);
+});
+
 test("preserves a skip and play request made before Spotify creates the iframe", (t) => {
   const { player, controller, listeners, calls, update } = setup(t);
   player.start();
@@ -213,7 +227,7 @@ test("only offers click-to-play after a ready Spotify player fails to start", (t
   assert.equal(player.state.stalled, false);
   player.connect(controller, tracks[0].uri);
   listeners.ready();
-  t.mock.timers.tick(3000);
+  t.mock.timers.tick(1000);
   assert.equal(player.state.stalled, true);
   player.start();
   assert.deepEqual(calls, ["resume", "resume"]);

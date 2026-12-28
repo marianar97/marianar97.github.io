@@ -8,7 +8,8 @@ import {
   type SpotifyController,
 } from "@/lib/spotify-playlist";
 
-const SPOTIFY_IFRAME_API_URL = "https://open.spotify.com/embed/iframe-api/v1";
+export const SPOTIFY_IFRAME_API_URL =
+  "https://open.spotify.com/embed/iframe-api/v1";
 
 interface SpotifyApi {
   createController(
@@ -47,6 +48,7 @@ function loadSpotifyApi() {
 export function usePortraitAudio() {
   const hostRef = useRef<HTMLDivElement>(null);
   const playbackRef = useRef<SpotifyPlaylistPlayback | null>(null);
+  const [session, setSession] = useState(0);
   const [state, setState] = useState(() =>
     initialPlaylistState(portraitPlaylist.tracks[0]),
   );
@@ -60,18 +62,16 @@ export function usePortraitAudio() {
       setState,
     );
     playbackRef.current = playback;
-    playback.start();
 
     void loadSpotifyApi()
       .then((api) => {
         if (!active) return;
-        // Preserve any play/skip requests made while the API was loading.
-        setState(playback.state);
+        const initialUri = playback.track.uri;
         const mount = document.createElement("div");
         host.appendChild(mount);
         api.createController(
           mount,
-          { width: 352, height: 152, uri: playback.track.uri },
+          { width: 352, height: 152, uri: initialUri },
           (controller) => {
             if (!active) {
               controller.destroy();
@@ -95,10 +95,8 @@ export function usePortraitAudio() {
               allow.add("autoplay");
               iframe.setAttribute("allow", [...allow].join("; "));
             }
-            // Preserve eager loading and attach listeners before navigating the iframe.
-            const selectedUri = playback.track.uri;
-            playback.connect(controller, selectedUri);
-            controller.loadUri(selectedUri);
+            // createController already requested the first track.
+            playback.connect(controller, initialUri);
           },
         );
       })
@@ -112,10 +110,18 @@ export function usePortraitAudio() {
       playback.destroy();
       host.replaceChildren();
     };
-  }, []);
+  }, [session]);
+
+  function reset() {
+    // Prepare a fresh first track without accepting late events from this one.
+    playbackRef.current?.destroy();
+    setState(initialPlaylistState(portraitPlaylist.tracks[0]));
+    setSession((value) => value + 1);
+  }
 
   return {
     hostRef,
+    reset,
     track: portraitPlaylist.tracks[state.index] ?? portraitPlaylist.tracks[0],
     canSkip: portraitPlaylist.tracks.length > 1,
     ready: state.ready,
