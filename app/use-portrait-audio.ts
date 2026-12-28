@@ -8,8 +8,7 @@ import {
   type SpotifyController,
 } from "@/lib/spotify-playlist";
 
-export const SPOTIFY_IFRAME_API_URL =
-  "https://open.spotify.com/embed/iframe-api/v1";
+const SPOTIFY_IFRAME_API_URL = "https://open.spotify.com/embed/iframe-api/v1";
 
 interface SpotifyApi {
   createController(
@@ -45,7 +44,7 @@ function loadSpotifyApi() {
   return window.__portraitSpotifyApi;
 }
 
-export function usePortraitAudio(enabled: boolean) {
+export function usePortraitAudio() {
   const hostRef = useRef<HTMLDivElement>(null);
   const playbackRef = useRef<SpotifyPlaylistPlayback | null>(null);
   const [state, setState] = useState(() =>
@@ -54,13 +53,14 @@ export function usePortraitAudio(enabled: boolean) {
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!enabled || !host) return;
+    if (!host) return;
     let active = true;
     const playback = new SpotifyPlaylistPlayback(
       portraitPlaylist.tracks,
       setState,
     );
     playbackRef.current = playback;
+    playback.start();
 
     void loadSpotifyApi()
       .then((api) => {
@@ -112,21 +112,20 @@ export function usePortraitAudio(enabled: boolean) {
       playback.destroy();
       host.replaceChildren();
     };
-  }, [enabled]);
+  }, []);
 
   return {
     hostRef,
     track: portraitPlaylist.tracks[state.index] ?? portraitPlaylist.tracks[0],
-    canSkip: enabled && portraitPlaylist.tracks.length > 1,
-    ready: enabled && state.ready,
-    playing: enabled && state.playing,
-    starting: enabled && state.starting,
-    stalled: enabled && state.stalled,
+    canSkip: portraitPlaylist.tracks.length > 1,
+    ready: state.ready,
+    playing: state.playing,
+    starting: state.starting,
+    stalled: state.stalled,
     unavailable: state.unavailable,
     position: state.position,
     duration: state.duration,
     start: () => playbackRef.current?.start(),
-    pause: () => playbackRef.current?.pause(),
     toggle: () => playbackRef.current?.toggle(),
     previous: () => playbackRef.current?.previous(),
     next: () => playbackRef.current?.next(),

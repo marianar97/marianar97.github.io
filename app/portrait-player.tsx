@@ -44,7 +44,7 @@ export default function PortraitPlayer({
   const status = unavailable
     ? "Listen on Spotify"
     : stalled
-      ? "Try play again, or open Spotify"
+      ? "Press play to start the music"
       : starting
         ? "Starting the music…"
         : !ready

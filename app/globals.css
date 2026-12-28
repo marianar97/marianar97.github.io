@@ -138,7 +138,6 @@ a.bio-link:hover {
   width: 100%;
   height: auto;
   border-radius: 6px;
-  cursor: pointer;
 }
 
 .portrait-player-overlay {
@@ -164,13 +163,30 @@ a.bio-link:hover {
   transform: translate(-50%, 0);
 }
 
-img.portrait-media {
-  cursor: default;
+.portrait-toggle {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
-.portrait-media:focus-visible {
+.portrait-toggle:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 3px;
+}
+
+.portrait-start-music {
+  position: absolute;
+  top: 100%;
+  right: calc(100% * 24 / 544 + 30px);
+  color: var(--fg-2);
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.portrait-start-music:hover {
+  color: var(--fg);
 }
 
 .portrait-spotify-link {
