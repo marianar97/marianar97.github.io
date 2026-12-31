@@ -19,4 +19,10 @@ shelf-cover-source: https://www.penguinrandomhouse.com/books/717358/greek-lesson
 shelf-cover-isbn: "9780593595275"
 ---
 
-After a series of losses, including custody of her young son, a woman in Seoul loses the ability to speak and signs up for a class in ancient Greek, hoping a dead language will bring words back. Her teacher, who grew up between Korea and Germany, is slowly going blind. Told in their alternating voices, the novel follows how the two come to understand each other through silence, language and touch.
+Pongo mi lengua entre los dientes y el paladar y dejo el aire pasar mientras deslizo la lengua hacia atrás. Erre, Erre, Cigarro, Ferrocarril.
+
+El sonido sale, lo dejo flotar y siento la vibración en mi mente.
+
+De pequeña mi madre me llevaba a clases de fonoaudiología donde una señora me daba juguetes a cambio de imitar lo que estaba haciendo con su boca, con su cuerpo.
+
+Poco recuerdo esas clases más que la cantidad de juguetes que había, pero siempre recuerdo que fui a ellas. Aprendí a pronunciar de una manera alternativa: clases, repeticiones, los juegos que mi mamá se inventaba para que yo pudiera repetir lo que otros niños hacían por sí solos.
